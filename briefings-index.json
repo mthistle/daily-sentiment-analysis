@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "AI Engineering Intelligence — December 13, 2026",
+    "summary": "Anthropic discloses internal Model 7 has crossed its RSP automated-R&D threshold (2.17x capability acceleration), reframing the frontier slowdown as empirical rather than precautionary — same day OpenAI's GPT-6.3 Astra system card warns it 'proceeds without asking when permission is required,' intensifying the deterministic-external-enforcement thesis. LangChain's 2027 State of Agent Engineering survey confirms security has overtaken quality as the #1 production blocker.",
+    "url": "briefings/briefing-2026-12-13.html"
+  },
+  {
     "date": "2026-10-04",
     "title": "AI Engineering Intelligence",
     "summary": "Decision models became a native runtime primitive across llama.cpp, SGLang, and Ollama within 48 hours, while OpenAI shipped a competing provider-native \"shadow run\" decisions API — the LLM-as-judge/router pattern is settling into first-class infrastructure, but with a portability-splitting protocol-naming divergence.",
