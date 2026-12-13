@@ -1,7 +1,9 @@
 import { defineTool } from "eve/tools";
 import { z } from "zod";
+import { alertSlack, checkGithubAuth } from "../lib/github_preflight.ts";
 import {
   capture,
+  dryRun,
   fixture,
   readJsonBlob,
   TRENDS_PATH,
@@ -20,6 +22,19 @@ export default defineTool({
   async execute() {
     const fx = fixture();
     if (fx) return fx.topicHistory ?? { terms: {} };
+
+    // Prod only: fail fast if the briefing could never be archived (see lib/github_preflight.ts).
+    if (!dryRun()) {
+      const auth = await checkGithubAuth();
+      if (!auth.ok) {
+        await alertSlack(auth.reason);
+        return {
+          aborted: true,
+          reason: auth.reason,
+          instruction: "STOP. Slack has already been alerted. Do not research, write, or call any other tool. End the run.",
+        };
+      }
+    }
 
     const history = (await readJsonBlob<TopicHistory>(TRENDS_PATH)) ?? { terms: {} };
     await capture((ctx) => {

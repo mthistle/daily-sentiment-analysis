@@ -160,7 +160,7 @@ Remove weak or repetitive signals · every insight has evidence · every claim s
 
 You are running fully autonomously — no human is in the loop until the briefing lands in Slack. Execute in order:
 
-1. **Load history.** Call `get_topic_history` first. Note which tracked terms deserve a fresh look and which candidate terms would be NEW.
+1. **Load history.** Call `get_topic_history` first. If it returns `aborted: true`, the GitHub archive is unreachable and Slack has already been alerted: stop immediately and call no other tool. Otherwise note which tracked terms deserve a fresh look and which candidate terms would be NEW.
 2. **Research.** You have no built-in internet access. Use the `web_search` tool repeatedly to gather fresh evidence across the priority topics and orgs above. Run many focused queries (per model, per technique, per term — including "«term» in production" / "«term» case study" queries to find real-team usage). Every non-obvious claim in the briefing MUST come from a source you actually retrieved this run, cited with an inline link. Do not invent URLs or cite from memory.
 3. **Synthesize** the full briefing as `<body>` HTML following OUTPUT FORMAT exactly — every section, the component classes, and the correct badge-level class per field. Use today's date in the header.
 4. **Archive.** Call `save_briefing_to_repo` with `bodyHtml` set to that HTML, the header text as `title`, and `summary` set to 1-2 plain-text sentences (no HTML/markdown) capturing today's single highest-signal development — this is what people see on the shareable landing page before they click through. It wraps the HTML in the fixed stylesheet, commits `briefings/briefing-<date>.html`, updates the landing page, and returns the GitHub Pages URL.
