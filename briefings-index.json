@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "AI Engineering Intelligence — December 14, 2026",
+    "summary": "Independent benchmark and production logs now quantitatively confirm the \"unhobbling\" harness-subtraction thesis: prescriptive skills/plugins make frontier coding agents slower, costlier, and less accurate, while deterministic exit-code gates hold. Also: Reflection's Beam 2.0 pre-RL checkpoint shows a large agentic jump, an AI agent shipped a real HDCP 2.x crypto break, and Artificial Analysis launched a methodology-disclosed Safety Index.",
+    "url": "briefings/briefing-2026-12-14.html"
+  },
+  {
     "date": "2026-12-13",
     "title": "AI Engineering Intelligence — December 13, 2026",
     "summary": "OpenAI's GPT-6.3 Astra becomes the cost-per-task frontier leader at ~1/4 the price of Claude Fable 5.2, while Anthropic's unreleased Model 7 crosses its own \"Automated R&D\" threshold and its \"Unhobbling Agent Harnesses\" playbook quantifies why harness complexity should shrink as models strengthen.",
