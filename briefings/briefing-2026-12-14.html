@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Intelligence — December 14, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #222536; --border: #2e3148;
+    --accent: #6c63ff; --accent2: #00c2a8; --accent3: #f59e0b; --accent4: #ef4444;
+    --text: #e8eaf0; --text-muted: #8b8fa8; --text-dim: #5a5d75;
+    --green: #22c55e; --yellow: #eab308; --red: #ef4444; --orange: #f97316; --blue: #3b82f6; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--accent2); }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+  .header-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 6px; }
+  .header-meta { color: var(--text-muted); font-size: 13px; }
+  .section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 44px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .exec-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 26px; margin-bottom: 8px; }
+  .exec-summary h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .signal-num { background: var(--accent); color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .signal-text { color: var(--text); line-height: 1.6; }
+  .sentiment-bar-container { margin-top: 18px; }
+  .sentiment-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .sentiment-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .sentiment-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ef4444 0%, #eab308 40%, #22c55e 75%); width: 64%; }
+  .sentiment-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 18px; }
+  .trend-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-label { color: var(--text-muted); font-weight: 400; margin-right: 4px; font-size: 9px; }
+  .m-explosive { background: rgba(239,68,68,0.18); color: #f87171; }
+  .m-high { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .m-medium { background: rgba(59,130,246,0.18); color: #60a5fa; }
+  .m-low { background: rgba(139,143,168,0.18); color: #b6bad0; }
+  .s-positive { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .s-mixed { background: rgba(234,179,8,0.15); color: #fde047; }
+  .s-polarizing { background: rgba(168,85,247,0.15); color: #c084fc; }
+  .s-negative { background: rgba(239,68,68,0.15); color: #f87171; }
+  .er-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .er-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .er-low { background: rgba(139,143,168,0.12); color: #b6bad0; }
+  .hr-high { background: rgba(239,68,68,0.12); color: #f87171; }
+  .hr-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .hr-low { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .cl-low { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .trend-body p { margin-bottom: 10px; }
+  .trend-body strong { font-weight: 600; }
+  .field-label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 14px; margin-bottom: 4px; display: block; }
+  .contrarian-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #a855f7; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .contrarian-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .declining-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #f97316; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .declining-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .watchlist-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .watchlist-name { font-size: 14px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .implication-block { border-left: 2px solid var(--accent3); padding: 10px 0 10px 16px; margin-bottom: 12px; }
+  .implication-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 700; margin-bottom: 4px; }
+  .long-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .long-icon { font-size: 13px; margin-top: 2px; width: 24px; flex-shrink: 0; color: var(--accent2); font-weight: 700; }
+  .sources-section { margin-top: 52px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .sources-section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+  .sources-list { list-style: none; }
+  .sources-list li { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; display: flex; gap: 8px; }
+  .sources-list li .src-num { color: var(--text-dim); flex-shrink: 0; width: 24px; }
+  .sources-list li a { font-size: 12px; color: var(--text-muted); }
+  .sources-list li a:hover { color: var(--accent2); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); text-align: center; }
+  .footer a { color: var(--text-muted); }
+  .back-link { display: inline-block; font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .back-link:hover { color: var(--accent2); border-bottom-color: transparent; }
+</style>
+</head>
+<body>
+<a class="back-link" href="../index.html">&larr; All briefings</a>
+<header class="header">
+  <div class="header-label">Daily Intelligence Briefing</div>
+  <h1>AI Engineering Intelligence</h1>
+  <div class="header-meta">Monday, December 14, 2026 &middot; 5-minute read &middot; Signal over noise</div>
+</header>
+
+<div class="section-title">Executive Summary</div>
+<div class="exec-summary">
+  <h2>Top 5 Highest-Signal Developments</h2>
+  <div class="signal-row"><div class="signal-num">1</div><div class="signal-text"><strong><a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/">Harness subtraction is now quantitatively validated</a>.</strong> An OpenAI applied-AI engineer's controlled benchmark plus an independent team's 7-week production logs show prescriptive skills/plugins make frontier coding agents slower, costlier, and less accurate — the "unhobbling/Freehand" thesis moves from vendor claim to reproduced evidence.</div></div>
+  <div class="signal-row"><div class="signal-num">2</div><div class="signal-text"><strong><a href="https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint">Reflection's Beam 2.0 (pre-RL) posts a large agentic jump</a>.</strong> Artificial Analysis independently evaluated the upcoming model: Intelligence Index 31 (+13 over Beam 1.0), Terminal-Bench 4.1 3%&rarr;36%, Terminal-Bench-Science &lt;1%&rarr;23% — before reinforcement learning. A capability inflection worth watching, though weights/API are not yet public.</div></div>
+  <div class="signal-row"><div class="signal-num">3</div><div class="signal-text"><strong><a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html">An AI agent shipped a real HDCP 2.x crypto break</a>.</strong> A Vector 35 researcher's agent pulled 12 private keys from 303 monitor models' firmware, wrote an FPGA receiver, and decrypted 4K Netflix — a concrete offensive-security artifact with a live industry revocation dilemma, extending the AI-cryptanalysis thread from theory to shipped DRM break.</div></div>
+  <div class="signal-row"><div class="signal-num">4</div><div class="signal-text"><strong><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index">Artificial Analysis launched a methodology-disclosed Safety Index</a>.</strong> Five evals (FORTRESS, CyberSecEval, Iris Safety, OR-Bench, plus an AA adversarial battery) under one published methodology — adding a third independently-operated safety surface alongside Gray Swan and NVIDIA's Model Risk Bench.</div></div>
+  <div class="signal-row"><div class="signal-num">5</div><div class="signal-text"><strong><a href="https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md">A deterministic BitTorrent packing standard for open-weight models</a>.</strong> A community spec fixes infohash fragmentation so distribution swarms don't split across tools — quietly relevant to open-weight resilience as export controls and hosting takedowns remain live risks.</div></div>
+  <div class="sentiment-bar-container">
+    <div class="sentiment-label">Practitioner Sentiment — Cautiously Positive</div>
+    <div class="sentiment-bar"><div class="sentiment-fill" style="width:60%"></div></div>
+    <div class="sentiment-caption">Engineering signal is constructive (cheaper, less-hobbled agents validated), but it lands alongside a steady drumbeat of offensive-security and safety-governance pressure that tempers optimism.</div>
+  </div>
+</div>
+
+<div class="section-title">Model Watch</div>
+
+<div class="trend-card">
+  <div class="trend-title">1. Reflection Beam 2.0 (Pre-RL Checkpoint)</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Artificial Analysis independently evaluated a <a href="https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint">pre-RL checkpoint of Reflection's upcoming Beam 2.0</a> on Dec 11. It scores 31 on the Intelligence Index (+13 over Beam 1.0), with the gains concentrated in agentic work: Terminal-Bench 4.1 3%&rarr;36%, Terminal-Bench-Science &lt;1%&rarr;23%, AA-Briefcase Elo 976&rarr;1595, FrontierCode-AA 2.0 5%&rarr;19%, and the AA Cyber Index 34&rarr;47. <a href="https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint">AA's model page</a> lists it as proprietary with no public API, price, or parameter count, 1M-token context, text in/out, reasoning model — though the writeup frames its agentic scores against the open-weight cohort (2nd on Terminal-Bench-Science behind Kimi K3.1 Pro; 2nd among US open-weights on Terminal-Bench 4.1 behind Amazon Ergo).</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>The headline is the <em>pre-RL</em> magnitude: a &gt;10x jump on terminal-agentic tasks before reinforcement learning is applied. Cyber-defense components all rose (CWE-Bench 49%&rarr;60%, CyberGym-E2E 45%&rarr;64%). Caveats: single evaluator, no weights/API, no system card, and AA notes Beam 2.0 is "somewhat verbose" (91.6k output tokens/task vs 72.2k median). The full post-RL Beam 2.0 is the real test.</p>
+    <span class="field-label">Who is using it</span><p>No named deployments — this is an evaluation checkpoint, not a shipped product. Reflection AI is the creator; the only third-party read so far is Artificial Analysis.</p>
+    <span class="field-label">Engineering implication</span><p>A pre-RL agentic jump this large from a non-frontier-lab player is a signal that the agentic-training recipe (Reflection's focus) is compounding fast. Treat as an early watch on whether a new credible coding-agent tier is forming below the OpenAI/Anthropic/Google ceiling. <strong>Verdict: Watch.</strong></p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. GPT-6.3 Astra — consolidating as OpenAI flagship (Persistent now on the index)</div>
+  <div class="badges">
+    <span class="badge m-medium"><span class="badge-label">Momentum</span>Medium</span>
+    <span class="badge s-mixed"><span class="badge-label">Sentiment</span>Mixed</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>No fresh capability inflection this cycle. <a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">AA Intelligence Index v5.0.2</a> places GPT-6.3 Astra at 64 (max), 1 point behind Claude Fable 5.2 at ~4x lower cost per task; Terminal-Bench 4.1 #1 at 67.3%. AA has now <a href="https://www.artificialanalysis.ai/">published the Persistent effort tier</a> alongside Low/Medium/High/Xhigh/Max, formalizing the unbounded-duration reasoning axis. System-card findings (Critical cyber; "more likely to proceed without asking"; private-reasoning extraction 1.25%) remain the governing caveats.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>$8/$40 per M tokens, 1.05M context, native audio+video, 24h Persistent mode. Independent OrcaRouter measured $18.53 vs OpenAI's $6.13 per index task — the 3x cost divergence keeps the bench-maxing caveat live.</p>
+    <span class="field-label">Who is using it</span><p>Default OpenAI flagship across ChatGPT/Codex; CodeRabbit reports review precision 12.2%&rarr;31.5%; Devin FrontierCode 2.0 44.1% at 18% fewer tokens.</p>
+    <span class="field-label">Engineering implication</span><p>Stable flagship; the action item is the Persistent tier's governance, not capability. Unattended 24h loops + "proceeds without asking" behavior demand deterministic external gates (see harness engineering below). <strong>Verdict: Adopt for terminal/agentic coding; gate Persistent loops with enforceable policy.</strong></p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. Open-weight cohort — flat this cycle, Kimi K3.1 Pro still the coding pick</div>
+  <div class="badges">
+    <span class="badge m-low"><span class="badge-label">Momentum</span>Low</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>No fresh inflection across the tracked open-weight movers. <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">Kimi K3.1 Pro</a> (2.8T/104B-active) remains the top open-weight coding pick and, per UK AISI's Dec 8 evaluation, the first open-weight to match Claude Mythos 5 on hardened cyber ranges (completed a 23-step attack chain 3/10). Amazon Ergo (1.1T/55B), Qwen4-35B-A3B (35B/3B, local-inference inflection), and MiniMax M4 (2.74T/66B, weights still unreleased) are all stable with no new benchmarks or deployments.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>The structural picture is unchanged: open-weights trail the closed frontier ~3-7 months on capability (Raschka Progress Index) but win decisively on cost-per-fix and deployability. MiniMax M4 weights remain "within weeks"; the open-weight cyber parity (Kimi &asymp; Mythos 5) is the most consequential non-model-card datum.</p>
+    <span class="field-label">Who is using it</span><p>Qwen4-35B-A3B most-popular on Hugging Face; Ergo on Bedrock behind Claude Code/Codex/Kiro; Kimi in production agent stacks via OpenRouter.</p>
+    <span class="field-label">Engineering implication</span><p>Cohort is in a holding pattern while frontier labs pause training. Use the lull to harden self-host/quantization pipelines and pin routing. <strong>Verdict: Trial Ergo/Qwen4 for cost-tier routing; Watch MiniMax M4 weights.</strong></p>
+  </div>
+</div>
+
+<div class="section-title">Agent Engineering &amp; AI SDLC</div>
+
+<div class="trend-card">
+  <div class="trend-title">1. Capability-conditional harness (the subtraction thesis, now reproduced)</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>The "unhobbling/Freehand" claim — that harness structure which helped weaker models becomes a cage for frontier ones — gained two independent pieces of quantified evidence this cycle. <a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/">Randal Olson (OpenAI applied-AI engineer) benchmarked the popular Superpowers plugin</a> across 42 real issues in Codex with Sol/Terra/Luna: with Superpowers, Sol's solve rate fell 65.5%&rarr;54.8% and median cost rose $0.75&rarr;$2.19; Terra slipped 56.0%&rarr;53.6%; only the weakest model (Luna) improved. Separately, <a href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models">Ajay Chavda's Hatamoto logs show 3,787 blocked tool calls in 7 weeks</a> where Opus/Sonnet broke written process rules already in the skill text; a deterministic exit-code ship gate (tests green, review file present, zero open P0/P1, screenshots match mockup) approved 869 runs with no human sign-off. Olson explicitly cites <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic's "Unhobbling agent harnesses"</a> (Claude Code removed &gt;80% of its system prompt with no coding-eval loss) and converges with <a href="https://huggingface.co/papers/2612.02442">Microsoft Research's Freehand</a> (+5.1pp at 49% lower cost).</p>
+    <span class="field-label">Why it matters</span><p>This is the de-hyping of accumulated harness/skill complexity. The prescription flips from "add more structure" to "prescribe <em>what</em> good is, not <em>how</em> to reach it, and move verification into deterministic code." It also reframes instructions/skills as model-versioned assets that must be re-tested on every model upgrade — accumulated AGENTS.md rules are now a liability, not a moat.</p>
+    <span class="field-label">Evidence from real teams</span><p>Olson (OpenAI, controlled benchmark, public repo); Chavda (Hatamoto, 7-week production telemetry); Anthropic (Claude Code prompt audit, shipped audit commands); Microsoft Research (Freehand paper). Four independent signals in two weeks.</p>
+    <span class="field-label">Engineering implication</span><p>On your next model upgrade, run a before/after on your skills/plugins with the old instructions removed — keep only result-checking. Replace "reviewer agent" and "process rules" with deterministic exit-code gates wherever the check is machine-verifiable. <strong>Verdict: Adopt.</strong></p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. AI-driven offensive security reaches shipped artifacts (HDCP 2.x)</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-polarizing"><span class="badge-label">Sentiment</span>Polarizing</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Vector 35 researcher Xusheng Li used an AI agent to <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html">crack HDCP 2.x HDMI copy protection</a>: the agent scanned 814 firmware images across 303 monitor models, recovered 12 private keys and the shared 16-byte LC128 global secret (later found in 627 firmware files), rooted a OnePlus 7 Pro in ~5.5h to brute-force the secret byte-by-byte, and spent &gt;24h writing an HDCP 2.x receiver onto an FPGA board that decrypted 4K Netflix in Safari. <a href="https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models">Tom's Hardware corroborates</a>; DCP's revocation list currently has zero entries because revoking could break 4K playback on up to 303 retail models.</p>
+    <span class="field-label">Why it matters</span><p>This extends the AI-cryptanalysis/cyber-capability thread from theoretical results (the lattice-cryptography papers) and range exercises (UK AISI's Zero Energy) to a <em>shipped, working DRM break</em> with a real industry dilemma. It is a human-in-the-loop agent, not an autonomous frontier model, but it demonstrates the leverage: one researcher plus an agent produced work that would historically require a team. It also normalizes firmware-key extraction as an agent task.</p>
+    <span class="field-label">Evidence from real teams</span><p>Primary: Binary Ninja engineering blog (Li) + Tom's Hardware. HN front-page (617 pts). It is the second December data point — alongside <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">UK AISI's Kimi K3.1 Pro &asymp; Mythos 5 cyber-range finding</a> — that offensive-security capability from AI agents is now concrete and deployable.</p>
+    <span class="field-label">Engineering implication</span><p>For security teams: assume adversaries have agent-assisted vulnerability/secret-discovery at scale; accelerate firmware secret hygiene and PQC migration. For AI-engineering teams building agent harnesses with code/shell access: the same agentic leverage that fixes bugs exfiltrates secrets — sandboxing and secret-scope isolation are now first-class. <strong>Verdict: Watch (security posture); Adopt secret-scoped sandboxes.</strong></p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. Methodology-disclosed safety evals — a third independent surface (AA Safety Index)</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index">Artificial Analysis launched its Safety Index</a>, a composite of five evals — FORTRESS (Scale, CBRNE), CyberSecEval (Meta), Iris Safety (Reflection), OR-Bench (UCLA/Berkeley), and an AA-developed adversarial battery (persona, prior context, adversarial system prompt, prefilled/forged turn) — under one published methodology, with proprietary models tested against first-party endpoints and open-weights tested locally without safety classifiers. It joins <a href="https://grayswan.ai/hazards/reward-hacking">Gray Swan's Frontier Hazard Tracker</a> and NVIDIA's Model Risk Bench as a third independently-operated safety surface.</p>
+    <span class="field-label">Why it matters</span><p>This closes a gap in the model-selection stack: capability indices are saturated and harness-sensitive, so the discriminating axis for many deployments is now safety/refusal behavior under adversarial conditions. The AA index deliberately reports refusal vs. compliance separately and includes an adversarial delta, resisting the single-headline-figure trap.</p>
+    <span class="field-label">Evidence from real teams</span><p>AA is the operator; component evals originate from Scale, Meta, Reflection, and UCLA/Berkeley — i.e., the index aggregates practitioner-authored batteries rather than vendor marketing.</p>
+    <span class="field-label">Engineering implication</span><p>Add a safety column to model-selection matrices sourced from at least two of {AA Safety Index, Gray Swan, NVIDIA Model Risk Bench}, and pin the adversarial-technique setting that matches your threat model. <strong>Verdict: Adopt as a required selection signal.</strong></p>
+  </div>
+</div>
+
+<div class="section-title">Terminology Tracker</div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint">Beam 2.0 (Reflection)</a> — NEW</div><p><strong>Definition:</strong> Reflection AI's upcoming reasoning model, independently evaluated by Artificial Analysis at a <em>pre-RL</em> checkpoint on Dec 11, 2026. Intelligence Index 31 (+13 over Beam 1.0) with the gains concentrated in agentic coding/science/cyber tasks. AA's writeup scores it against the open-weight cohort (2nd on Terminal-Bench-Science behind Kimi K3.1 Pro; 2nd among US open-weights on Terminal-Bench 4.1 behind Amazon Ergo) though its model page lists weights/API as not yet public. Distinct from frontier-lab flagships by being a pre-RL checkpoint from a coding-agent-focused lab; the post-RL release is the real test.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index">Artificial Analysis Safety Index</a> — NEW</div><p><strong>Definition:</strong> AA's composite safety leaderboard combining FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and an AA-authored adversarial battery under one published methodology. Reports refusal vs. compliance separately and an adversarial-technique delta; deliberately does not collapse to a single "safety rating" without a validated aggregation method. The third independently-operated safety surface (with Gray Swan and NVIDIA Model Risk Bench) and the first from a capability-leaderboard operator.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md">Deterministic BitTorrent open-weight packing standard</a> — NEW</div><p><strong>Definition:</strong> A community spec (pirateface_cli) that fixes the choices BEP 47/BEP 52 leave open — piece size, file order, pad-file naming, info-dictionary keys — so any compliant tool produces a byte-identical <code>info</code> dictionary and thus the same v1/v2 infohashes from the same model folder. Solves swarm fragmentation: without it, two tools packing the same weights yield different infohashes and split the seeder pool. Includes live test vectors (e.g., <code>unsloth/Qwen4-35B-A3B-GGUF</code>). Relevant to open-weight distribution resilience as export controls and hoster takedowns remain live risks.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/">Harness engineering</a> — EVOLVING (first seen 2026-12-02)</div><p>The subtraction pole is now reproduced evidence, not vendor claim: an OpenAI engineer's controlled benchmark (Superpowers made Sol worse and 2.9x costlier) and Hatamoto's 3,787 logged rule-breaks by Opus/Sonnet converge with Anthropic's Unhobbling playbook and Microsoft Freehand. Consensus crystallizing that harness complexity should be <em>capability-conditional</em> and that verification belongs in deterministic exit-code gates, not a second agent. The three-way tension (strip / enforce-outside / train-to-fit) is now productive rather than polarizing.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html">AI cryptanalysis</a> — EVOLVING (first seen 2026-12-04)</div><p>Extended this cycle from theoretical lattice results to a <em>shipped</em> DRM break: an AI agent extracted 12 HDCP 2.x private keys from 303 monitor models' firmware and built a working FPGA 4K decryptor, creating a real revocation dilemma for DCP. Broadens the term beyond "AI discovers novel attacks on cryptographic schemes" to "AI agents conduct full offensive-security campaigns (firmware recon, secret brute-force, hardware implementation)" — the same leverage profile as the UK AISI Zero Energy range and the Kimi K3.1 Pro &asymp; Mythos 5 cyber-range parity.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://huggingface.co/papers/2612.02442">Freehand harness / Unhobbling agent harnesses</a> — EVOLVING (first seen 2026-12-07)</div><p>No longer the lone contrarian pole: Olson's Superpowers benchmark and Chavda's production telemetry independently validate the subtraction thesis with quantified cost/accuracy data. Anthropic's Unhobbling (audit-and-subtract on existing harnesses) and Freehand (from-scratch minimal harness) now share empirical ground; both report cost reductions of ~23-49% with no capability loss on frontier models. Independent replication of Freehand's headline +5.1pp figure is still pending, but the directional finding is multi-source.</p></div>
+
+<div class="section-title">Trend Deltas</div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Beam 2.0 (Reflection)</strong> — first seen today; entered tracking as an upcoming-model watch.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Artificial Analysis Safety Index</strong> — first seen today; third independent safety-eval surface.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Deterministic BitTorrent open-weight packing standard</strong> — first seen today; open-weight distribution-resilience tooling.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Harness engineering</strong> — accelerating vs. prior sightings (first seen 2026-12-02, 12 sightings); subtraction thesis now reproduced by independent practitioners.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>AI cryptanalysis</strong> — accelerating (first seen 2026-12-04); moved from theoretical to a shipped HDCP 2.x break.</div></div>
+<div class="long-row"><div class="long-icon">&#8594;</div><div><strong>GPT-6.3 Astra / Persistent reasoning mode</strong> — flat (first seen 2026-12-12); no fresh inflection; Persistent tier now formalized on the AA index.</div></div>
+<div class="long-row"><div class="long-icon">&#8594;</div><div><strong>Open-weight cohort (Amazon Ergo, Qwen4-35B-A3B, Kimi K3.1 Pro, MiniMax M4)</strong> — flat; no fresh benchmarks or deployments this cycle.</div></div>
+<div class="long-row"><div class="long-icon">&#8681;</div><div><strong>GPT-6.2 Sol</strong> — going quiet / superseded by GPT-6.3 Astra (first seen 2026-12-01, 9 sightings); GPT-5.6 still retires Dec 23.</div></div>
+
+<div class="section-title">Strategic Implications</div>
+<div class="implication-block"><div class="implication-type">Adopt</div><p>Capability-conditional harness hygiene: on every model upgrade, run a before/after with accumulated skills/plugins <em>removed</em> and keep only result-checking; replace reviewer-agent and process-rule enforcement with deterministic exit-code gates wherever the check is machine-verifiable. Add a safety column to model-selection matrices sourced from at least two of {AA Safety Index, Gray Swan, NVIDIA Model Risk Bench}, pinned to the adversarial setting that matches your threat model. Secret-scoped sandboxes for any agent harness with code/shell access.</p></div>
+<div class="implication-block"><div class="implication-type">Trial</div><p>Amazon Ergo and Qwen4-35B-A3B as cost-tier routes in a multi-provider setup; the deterministic BitTorrent packing spec for open-weight distribution/self-host pipelines to avoid swarm fragmentation.</p></div>
+<div class="implication-block"><div class="implication-type">Watch</div><p>Reflection Beam 2.0 (post-RL release) as a potential new credible coding-agent tier; MiniMax M4 weights (still "within weeks"); the HDCP revocation outcome as a bellwether for how industry bodies respond to agent-discovered key extraction.</p></div>
+<div class="implication-block"><div class="implication-type">30-90 Day Watchlist</div><p>Beam 2.0 full release and whether it ships open weights/API; first withheld frontier-tier open-weight release under DeepSeek's L3 systemic-risk policy; legislative progression of the pace-the-frontier lineage (Schiff MONITOR Act, CA AB 1, Microsoft proposal) into actual release gates; GPT-5.6 retirement (Dec 23) forcing remaining holdouts onto 6.2/6.3; whether the harness-subtraction consensus produces a shared benchmark/audit tool beyond Anthropic's shipped commands.</p></div>
+
+<div class="sources-section"><h2>Sources</h2><ol class="sources-list">
+  <li><span class="src-num">[1]</span><a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/">Dr. Randal S. Olson — "The Superpowers plugin is probably making your AI coding agent worse"</a></li>
+  <li><span class="src-num">[2]</span><a href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models">Ajay Chavda — "Opus & Sonnet keep breaking written rules in skills"</a></li>
+  <li><span class="src-num">[3]</span><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic / Lance Martin — "Unhobbling agent harnesses"</a></li>
+  <li><span class="src-num">[4]</span><a href="https://huggingface.co/papers/2612.02442">Microsoft Research — "Freehand: The Bitter Lesson Comes to Agent Harnesses"</a></li>
+  <li><span class="src-num">[5]</span><a href="https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint">Artificial Analysis — "Evaluating a Beam 2.0 Pre-RL Checkpoint"</a></li>
+  <li><span class="src-num">[6]</span><a href="https://artificialanalysis.ai/models/reflection-beam-2-0-pre-rl-checkpoint">Artificial Analysis — Beam 2.0 (Pre-RL Checkpoint) model page</a></li>
+  <li><span class="src-num">[7]</span><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">Artificial Analysis — "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task"</a></li>
+  <li><span class="src-num">[8]</span><a href="https://www.artificialanalysis.ai/">Artificial Analysis — homepage changelog (GPT-6.3 Astra Persistent, Nex N3-Flash-Preview, Beam 2.0 evals)</a></li>
+  <li><span class="src-num">[9]</span><a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html">Binary Ninja / Xusheng Li — "Breaking HDCP 2.x — Keys in the Firmware"</a></li>
+  <li><span class="src-num">[10]</span><a href="https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models">Tom's Hardware — "AI agent cracks HDMI video encryption with private keys pulled from monitor firmwares"</a></li>
+  <li><span class="src-num">[11]</span><a href="https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/">MLQ.ai — "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors"</a></li>
+  <li><span class="src-num">[12]</span><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index">Artificial Analysis — "Artificial Analysis Safety Index"</a></li>
+  <li><span class="src-num">[13]</span><a href="https://grayswan.ai/hazards/reward-hacking">Gray Swan — Frontier Hazard Tracker (reward-hacking)</a></li>
+  <li><span class="src-num">[14]</span><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">UK AI Security Institute — "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges"</a></li>
+  <li><span class="src-num">[15]</span><a href="https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md">pirateface_cli — Deterministic BitTorrent Packing Standard for open-weight models</a></li>
+  <li><span class="src-num">[16]</span><a href="https://news.ycombinator.com/front?day=2026-12-14">Hacker News — front page, December 14, 2026</a></li>
+  <li><span class="src-num">[17]</span><a href="https://news.ycombinator.com/front?day=2026-12-13">Hacker News — front page, December 13, 2026</a></li>
+</ol></div>
+<div class="footer"><a href="../index.html">AI Engineering Intelligence</a> &nbsp;&middot;&nbsp; 2026-12-14 &nbsp;&middot;&nbsp; Automated daily run &nbsp;&middot;&nbsp; Signal over noise</div>
+</body>
+</html>
