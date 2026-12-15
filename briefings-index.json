@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-15",
+    "title": "AI Engineering Intelligence — December 15, 2026",
+    "summary": "DeepSeek-V4.1-Flash-1214 shipped open-weight with strong Computer-Use Agent capability and the first published recursive-self-improvement benchmarks, joint-trained on NVIDIA + Huawei Ascend — the same day OpenAI's Skydive brought live-stream computer use to ChatGPT desktop and macOS 27.3 re-scoped the Accessibility API into a per-target CUA deployment tax.",
+    "url": "briefings/briefing-2026-12-15.html"
+  },
+  {
     "date": "2026-12-14",
     "title": "AI Engineering Intelligence — December 14, 2026",
     "summary": "Independent benchmark and production logs now quantitatively confirm the \"unhobbling\" harness-subtraction thesis: prescriptive skills/plugins make frontier coding agents slower, costlier, and less accurate, while deterministic exit-code gates hold. Also: Reflection's Beam 2.0 pre-RL checkpoint shows a large agentic jump, an AI agent shipped a real HDCP 2.x crypto break, and Artificial Analysis launched a methodology-disclosed Safety Index.",
