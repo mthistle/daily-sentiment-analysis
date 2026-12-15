@@ -2,7 +2,7 @@
   {
     "date": "2026-12-15",
     "title": "AI Engineering Intelligence — December 15, 2026",
-    "summary": "DeepSeek-V4.1-Flash-1214 shipped open-weight with strong Computer-Use Agent capability and the first published recursive-self-improvement benchmarks, joint-trained on NVIDIA + Huawei Ascend — the same day OpenAI's Skydive brought live-stream computer use to ChatGPT desktop and macOS 27.3 re-scoped the Accessibility API into a per-target CUA deployment tax.",
+    "summary": "OpenAI shipped Skydive, a 10x-faster voice-native computer-use agent for macOS, the same day DeepSeek upgraded V4.1-Flash with comprehensively upgraded agent capabilities — while Anthropic prohibited using Claude for cryptanalysis and macOS 27.3 accessibility changes threaten to break desktop agents.",
     "url": "briefings/briefing-2026-12-15.html"
   },
   {
