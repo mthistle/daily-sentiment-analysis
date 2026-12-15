@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Intelligence — December 15, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #222536; --border: #2e3148;
+    --accent: #6c63ff; --accent2: #00c2a8; --accent3: #f59e0b; --accent4: #ef4444;
+    --text: #e8eaf0; --text-muted: #8b8fa8; --text-dim: #5a5d75;
+    --green: #22c55e; --yellow: #eab308; --red: #ef4444; --orange: #f97316; --blue: #3b82f6; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--accent2); }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+  .header-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 6px; }
+  .header-meta { color: var(--text-muted); font-size: 13px; }
+  .section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 44px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .exec-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 26px; margin-bottom: 8px; }
+  .exec-summary h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .signal-num { background: var(--accent); color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .signal-text { color: var(--text); line-height: 1.6; }
+  .sentiment-bar-container { margin-top: 18px; }
+  .sentiment-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .sentiment-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .sentiment-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ef4444 0%, #eab308 40%, #22c55e 75%); width: 64%; }
+  .sentiment-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 18px; }
+  .trend-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-label { color: var(--text-muted); font-weight: 400; margin-right: 4px; font-size: 9px; }
+  .m-explosive { background: rgba(239,68,68,0.18); color: #f87171; }
+  .m-high { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .m-medium { background: rgba(59,130,246,0.18); color: #60a5fa; }
+  .m-low { background: rgba(139,143,168,0.18); color: #b6bad0; }
+  .s-positive { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .s-mixed { background: rgba(234,179,8,0.15); color: #fde047; }
+  .s-polarizing { background: rgba(168,85,247,0.15); color: #c084fc; }
+  .s-negative { background: rgba(239,68,68,0.15); color: #f87171; }
+  .er-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .er-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .er-low { background: rgba(139,143,168,0.12); color: #b6bad0; }
+  .hr-high { background: rgba(239,68,68,0.12); color: #f87171; }
+  .hr-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .hr-low { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .cl-low { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .trend-body p { margin-bottom: 10px; }
+  .trend-body strong { font-weight: 600; }
+  .field-label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 14px; margin-bottom: 4px; display: block; }
+  .contrarian-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #a855f7; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .contrarian-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .declining-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #f97316; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .declining-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .watchlist-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .watchlist-name { font-size: 14px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .implication-block { border-left: 2px solid var(--accent3); padding: 10px 0 10px 16px; margin-bottom: 12px; }
+  .implication-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 700; margin-bottom: 4px; }
+  .long-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .long-icon { font-size: 13px; margin-top: 2px; width: 24px; flex-shrink: 0; color: var(--accent2); font-weight: 700; }
+  .sources-section { margin-top: 52px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .sources-section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+  .sources-list { list-style: none; }
+  .sources-list li { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; display: flex; gap: 8px; }
+  .sources-list li .src-num { color: var(--text-dim); flex-shrink: 0; width: 24px; }
+  .sources-list li a { font-size: 12px; color: var(--text-muted); }
+  .sources-list li a:hover { color: var(--accent2); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); text-align: center; }
+  .footer a { color: var(--text-muted); }
+  .back-link { display: inline-block; font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .back-link:hover { color: var(--accent2); border-bottom-color: transparent; }
+</style>
+</head>
+<body>
+<a class="back-link" href="../index.html">&larr; All briefings</a>
+<header class="header">
+  <div class="header-label">Daily Intelligence Briefing</div>
+  <h1>AI Engineering Intelligence</h1>
+  <div class="header-meta">Tuesday, December 15, 2026 &middot; 5-minute read &middot; Signal over noise</div>
+</header>
+
+<div class="section-title">Executive Summary</div>
+<div class="exec-summary">
+  <h2>Top 5 Highest-Signal Developments</h2>
+  <div class="signal-row"><div class="signal-num">1</div><div class="signal-text"><strong><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek-V4.1-Flash-1214 shipped open-weight</a></strong> with strong Computer-Use Agent capability, joint-trained on NVIDIA GPU + Huawei Ascend 950DT, and the first major lab to publish explicit recursive-self-improvement benchmarks (Internal-RSI-Infra-Bench, Internal-Ascend-Kernel-Bench) — a sovereignty-grade, curbs-resilient open weight that also feeds the &ldquo;pace the frontier&rdquo; debate with hard data.</div></div>
+  <div class="signal-row"><div class="signal-num">2</div><div class="signal-text"><strong><a href="https://openai.com/index/meet-skydive/">OpenAI launched Skydive</a></strong>, a ChatGPT-desktop computer-use interface that streams live video+audio (not screenshot loops) and runs 17&ndash;26&times; faster than prior computer use at ~5&times; faster OSWorld 2.1 task completion — the first mainstream live-stream CUA, gated to Pro/Business Premium outside EEA/UK/CH.</div></div>
+  <div class="signal-row"><div class="signal-num">3</div><div class="signal-text"><strong><a href="https://www.recall.ai/blog/ax-app-access">macOS 27.3 re-scoped the Accessibility API</a></strong> to per-target-app authorization, breaking broad-AX AI desktop agents and inverting the least-privilege incentive (&ldquo;Bypass&rdquo; is less effort than scoping). A concrete deployment-tax on every macOS CUA, Skydive included.</div></div>
+  <div class="signal-row"><div class="signal-num">4</div><div class="signal-text"><strong><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">GPT-6.3 Astra&rsquo;s code-driven video/3D capability is independently corroborated</a></strong> (Simon Willison, #1 on HN today): it writes custom C++ animation engines and Blender/Three.js scenes autonomously — the strongest practitioner signal yet that Astra&rsquo;s inflection is in generative *engineering* output, not chat quality.</div></div>
+  <div class="signal-row"><div class="signal-num">5</div><div class="signal-text"><strong><a href="https://osaidefense.org/campaigns/stop-the-trace-act/">The TRACE Act (H.R. 11301)</a></strong> would require ID/registration to download covered open models *and their fine-tuned/merged/quantized derivatives*, landing the same week <a href="https://news.ycombinator.com/item?id=50902382">OpenAI posted a Beal&rsquo;s-Conjecture proof preprint</a> and <a href="https://math.mit.edu/~drew/alpoge-anon-claude/index.html">MIT verified Claude-authored Lean proofs</a> — open-weight distribution friction and AI original-research capability are rising in parallel.</div></div>
+  <div class="sentiment-bar-container">
+    <div class="sentiment-label">Practitioner Sentiment — Cautiously Positive</div>
+    <div class="sentiment-bar"><div class="sentiment-fill" style="width:64%"></div></div>
+    <div class="sentiment-caption">Capability surges (open-weight CUA, live-stream computer use, code-driven 3D) are real and shippable, but macOS permission scoping, ID-check legislation, and RSI/cryptography national-security vetting add measurable deployment friction.</div>
+  </div>
+</div>
+
+<div class="section-title">Model Watch</div>
+
+<div class="trend-card">
+  <div class="trend-title">1. DeepSeek-V4.1-Flash-1214 (open weight)</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>DeepSeek iterated its V4.1 Flash line to the <a href="https://api-docs.deepseek.com/zh-cn/updates/">1214 checkpoint on Dec 14</a>, with weights posted on <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Hugging Face</a> and ModelScope. It hit #1 on Hacker News (<a href="https://news.ycombinator.com/item?id=50889013">2,176 points, 910 comments</a>). Crucially it is <em>jointly trained on NVIDIA GPU and Huawei Ascend 950DT</em> — the first trillion-class open weight demonstrably built across a sanctioned-alternative accelerator stack since the Nov 19 US chip curbs.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>Self-reported vs the 1017 checkpoint: Terminal-Bench 4.1 <strong>61.1</strong>, Terminal-Bench-Science 0.1 <strong>46.5</strong>, OSWorld V2.1 <strong>83.3</strong>* (offline subset), SWE-sweep 13.1, THU-ResearchMath 65.7. Parallel tool calling compresses wall-clock at near-constant output length. Computer-Use Agent (CUA) is the headline feature, callable from DeepSeek Harness 0.3.0-rc2, Codex, Claude Code, and OpenCode, adapting DSH CUA / Trycua / Codex CUA backends. API alias <code>deepseek-flash</code>, price unchanged. DeepSeek concedes a gap to &ldquo;overseas top models.&rdquo;</p>
+    <span class="field-label">Who is using it</span><p>Massive developer attention (HN #1); no named enterprise production deployment yet. The dual-stack training is the adoption signal that matters for sovereignty/curbs-resilience planning — it proves a frontier-tier open weight can be produced and served without NVIDIA exclusivity.</p>
+    <span class="field-label">Engineering implication</span><p>Two things make this more than a leaderboard bump: (a) it is an open weight with serious CUA, usable in the same harnesses (Claude Code/Codex/OpenCode) teams already run, and (b) DeepSeek published <em>Internal-RSI-Infra-Bench</em> and <em>Internal-Ascend-Kernel-Bench</em> — explicitly measuring the model&rsquo;s ability to write training operators, design RL/agent-harness infra, and write Ascend kernels, i.e. recursive self-improvement capacity. That is empirical fuel for the &ldquo;pace the frontier&rdquo; / RSI-speed-limit lineage and a reason to treat RSI as a measured, not hypothetical, axis. <strong>Verdict: Trial</strong> for open-weight CUA and dual-stack self-host pilots; watch for independent harness scores before production routing.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. OpenAI Skydive (computer-use interface)</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://openai.com/index/meet-skydive/">Skydive (Dec 14)</a> is a new ChatGPT-desktop (macOS) interface that controls the user&rsquo;s computer from voice or text, built on the GPT-6 model family. It replaces the screenshot-request loop with a <em>continuous live video + audio stream</em> to the model, with real-time safety safeguards that can block an action before it fires. HN #2 (<a href="https://news.ycombinator.com/item?id=50895017">1,436 points</a>).</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>OpenAI reports 17&times; (Default) / 26&times; (Fastest) faster action response than GPT-6.1 Terra computer use, and ~5&times; faster OSWorld 2.1 completion (~2 min/task vs 11 min) at similar accuracy (median human is 1.6 h). Usage draws from existing ChatGPT/Codex limits — Pro 500 Default ≈ 25 h/week, Fastest only 2.7 h/week. EEA/UK/Switzerland excluded; Business Premium global.</p>
+    <span class="field-label">Who is using it</span><p>Rolling out to all Pro users outside EEA/UK/CH and Business Premium globally today. Not API-exposed; a productized capability, not a deployable model.</p>
+    <span class="field-label">Engineering implication</span><p>The architectural shift from screenshot-polling to live streaming is the durable signal — it changes the latency/observability contract for any CUA you build. But Skydive lands on the same day macOS 27.3 narrowed the Accessibility permission model it depends on (see below), and is jurisdiction-gated in Europe. <strong>Verdict: Trial</strong> on Pro/Business Premium for desktop automation R&amp;D; do not build mission-critical CUA on screenshot-polling architectures going forward.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. GPT-6.3 Astra (evolving)</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Astra (Dec 11) is consolidating as OpenAI&rsquo;s flagship. This cycle&rsquo;s inflection is not a benchmark move but a generative-output one: <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">Simon Willison reports</a> (#1 on HN Dec 15, <a href="https://news.ycombinator.com/item?id=50899404">631 points</a>) that within ~48 h of GA it is autonomously writing custom C++ animation engines (1,635 lines C++ + 660 Python + 158 JS), Blender scenes, and Three.js worlds; Twitter is &ldquo;flooded&rdquo; with 3D projects.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>Per Artificial Analysis (<a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">v5.0.2</a>): Intelligence Index 64 (max), 1 pt behind Claude Fable 5.2 at ~4&times; lower cost; Terminal-Bench 4.1 #1 (67.3%). The 3&times; usage allowance vs 6.2 makes Ultra affordable on the $200 plan. Persistent 24 h reasoning mode is now a formal AA effort tier. System-card caveats persist (&ldquo;more likely to proceed without asking&rdquo;, Critical cyber, private-reasoning extraction 1.25%).</p>
+    <span class="field-label">Who is using it</span><p>Willison, David Cramer, Sharif Shameem, Ethan Mollick, Thomas Ricouard — named practitioners shipping real artifacts (games, explorable 3D scenes, time-lapses). Willison also flags that ChatGPT Memory invisibly injected personal context — an attention/governance reminder.</p>
+    <span class="field-label">Engineering implication</span><p>The capability that matters for staff engineers is *code-driven multimodal generation* (model writes code that produces video/3D rather than calling a dedicated generator), which is cheaper to iterate and audit than native generation. <strong>Verdict: Adopt</strong> as the OpenAI default; budget for Persistent-loop and &ldquo;proceeds without asking&rdquo; with deterministic external gates.</p>
+  </div>
+</div>
+
+<div class="section-title">Agent Engineering &amp; AI SDLC</div>
+
+<div class="trend-card">
+  <div class="trend-title">1. Computer-Use Agents (CUA) go mainstream — and open-weight</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Two same-day releases make CUA the week&rsquo;s structural shift: OpenAI&rsquo;s <a href="https://openai.com/index/meet-skydive/">Skydive</a> (closed, live-stream, macOS) and <a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek-V4.1-Flash-1214</a> (open-weight, harness-portable CUA across DeepSeek Harness/Codex/Claude Code/OpenCode). OSWorld V2.1 scores in the 83% range are now reachable from an *open* weight.</p>
+    <span class="field-label">Why it matters</span><p>CUA has been a closed-frontier capability; an open-weight entrant with harness portability changes procurement — you can self-host the action layer and keep a frontier model only for the hard reasoning steps. The harness-portability detail (same model works in four harnesses and multiple CUA backends) is the multi-provider-routing thesis reaching the desktop.</p>
+    <span class="field-label">Evidence from real teams</span><p>DeepSeek ships worked demos (shopping + checkout, job-application submission, Blender modeling + PS poster design, PPT restyling). Recall.ai documents the OS-level permission breakage this class of agent now faces (<a href="https://www.recall.ai/blog/ax-app-access">macOS 27.3 AX changes</a>). Nubank shipped an <a href="https://nu-mcp.nubank.com.br/?lang=en">MCP server for AI agents</a> — banking moving on the agent-access layer.</p>
+    <span class="field-label">Engineering implication</span><p>Design CUAs for live-stream perception and partial-authorization states from day one; treat the Accessibility layer as fragile and prefer platform/raw-media paths where possible. <strong>Verdict: Trial</strong> — capability is here, deployment surface is not stable.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. Scoped Accessibility permissions (macOS 27.3) — a new CUA deployment tax</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-mixed"><span class="badge-label">Sentiment</span>Mixed</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://www.recall.ai/blog/ax-app-access">Recall.ai&rsquo;s deep dive</a> (Dec 13/14, <a href="https://news.ycombinator.com/item?id=50899045">HN front</a>) documents that macOS 27.3 now requires an AX client to be authorized *per target application* (System &amp; App Protection Override) rather than once globally — and splits Accessibility from this new override. There is still no read-only AX permission, and nested helper bundles (e.g. Teams WebView Helper) must be authorized by hand.</p>
+    <span class="field-label">Why it matters</span><p>Every macOS AI desktop agent, meeting recorder, and automation tool that assumed a single broad AX grant now risks partial-authorization failures that only surface when the user switches apps. The incentive is inverted: &ldquo;Bypass System Protections&rdquo; (broad access) takes *less* user effort than scoping.</p>
+    <span class="field-label">Evidence from real teams</span><p>Recall.ai is migrating its Desktop Recording SDK to an AX-free &ldquo;Raw Media&rdquo; capture path and shipping OTA updates for AX-interpretation logic — a concrete template for CUA vendors. Apple has published no &ldquo;known app&rdquo; inclusion process.</p>
+    <span class="field-label">Engineering implication</span><p>Stop treating AX authorization as a single boolean; model per-target + nested-bundle + temporary-grant states, surface precise missing-permission diagnostics, and prefer platform APIs over accessibility trees. <strong>Verdict: Adopt</strong> the adaptation now; it is already live in macOS 27.3.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. AI original-research capability (math) meets the RSI-speed-limit debate</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-polarizing"><span class="badge-label">Sentiment</span>Polarizing</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>On Dec 14/15 HN carried two AI-math milestones: <a href="https://news.ycombinator.com/item?id=50902382">OpenAI posted a preprint claiming a solution to Beal&rsquo;s Conjecture</a> (primes of order three), and <a href="https://news.ycombinator.com/item?id=50899093">MIT hosted verification of the Alp&ouml;ge&ndash;Anonymous&ndash;Claude Lean proofs</a>. These extend the &ldquo;AI does original research&rdquo; signal beyond cryptography into pure mathematics.</p>
+    <span class="field-label">Why it matters</span><p>This is the same capability family that drove the AI-cryptanalysis disclosures (lattice attacks) and the reported NSA pre-release vetting of frontier models. DeepSeek now publishing explicit RSI-capability benchmarks (<a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">Internal-RSI-Infra-Bench, Internal-Ascend-Kernel-Bench</a>) makes the &ldquo;pace the frontier&rdquo; / RSI-speed-limit discussion evidence-based rather than speculative.</p>
+    <span class="field-label">Evidence from real teams</span><p>Lean-formalized, MIT-hosted verification (Alp&ouml;ge) is the gold-standard provenance for AI-authored proofs; OpenAI&rsquo;s Beal&rsquo;s preprint is a lab claim pending peer review. Neither is deployed software, but both move the capability/risk line that legislation (Schiff MONITOR Act, Microsoft proposal, CA AB 1) is calibrated to.</p>
+    <span class="field-label">Engineering implication</span><p>For builders: largely a watch item, but it raises the stakes for harness gates on any agent doing long-horizon autonomous research (Persistent mode). <strong>Verdict: Watch</strong> the proof-verification outcomes and any legislative move that follows.</p>
+  </div>
+</div>
+
+<div class="section-title">Terminology Tracker</div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek-V4.1-Flash-1214</a> — NEW</div><p><strong>Definition:</strong> DeepSeek&rsquo;s Dec 14 open-weight checkpoint (weights on Hugging Face/ModelScope, API alias <code>deepseek-flash</code>), jointly trained on NVIDIA GPU and Huawei Ascend 950DT. First trillion-class open weight built across a sanctioned-alternative accelerator stack since the Nov 19 US chip curbs; ships Computer-Use Agent capability portable across DeepSeek Harness/Codex/Claude Code/OpenCode, and publishes explicit recursive-self-improvement benchmarks. Differs from Kimi K3.1 Pro and Amazon Ergo in the dual-stack training and the RSI-benchmark disclosure.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://openai.com/index/meet-skydive/">OpenAI Skydive</a> — NEW</div><p><strong>Definition:</strong> A ChatGPT-desktop (macOS) computer-use interface (Dec 14) that streams a live video+audio feed of the desktop to the GPT-6 model family instead of screenshot-polling, with real-time safety safeguards that can block actions pre-execution. A productized CUA, not an API model. Differs from prior ChatGPT computer use by the streaming architecture (17&ndash;26&times; faster action response) and from Claude Duet (proactive knowledge-work agent) by directly driving the user&rsquo;s OS.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://osaidefense.org/campaigns/stop-the-trace-act/">TRACE Act (H.R. 11301)</a> — NEW</div><p><strong>Definition:</strong> Reps. Gottheimer &amp; Moolenaar&rsquo;s Dec 9 bill requiring sites hosting &ldquo;covered&rdquo; AI models (from a foreign entity of concern, *and anything derived via fine-tune/merge/quantize*) to collect name, country, affiliation, verified email+phone before download, and uploaders to provide government ID; Commerce can designate models at any size. The first federal ID/registration gate on open-weight *downloads*, distinct from the MONITOR Act (release gate) and DeepSeek&rsquo;s conditional-release policy (lab-self-imposed).</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://www.recall.ai/blog/ax-app-access">Scoped Accessibility permissions (macOS 27.3)</a> — NEW</div><p><strong>Definition:</strong> Apple&rsquo;s macOS 27.3 change splitting broad Accessibility access into per-target-application authorization (&ldquo;System &amp; App Protection Override&rdquo;), with no read-only AX option and nested helper bundles authorized separately. Names the new deployment constraint for every macOS AI desktop agent, meeting recorder, and automation tool. Differs from prior one-time AX grants by making authorization a per-target, per-nested-bundle, sometimes-temporary state.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">Computer-Use Agent (CUA)</a> — NEW</div><p><strong>Definition:</strong> An agent that perceives a GUI (screen/video) and acts on it (click/type/navigate) to complete real desktop tasks, scored on OSWorld. In late 2026 it crossed from closed-only (ChatGPT computer use, Anthropic Ironclad) into open-weight (DeepSeek-V4.1-Flash-1214) and from screenshot-polling into live-stream perception (Skydive). Differs from coding agents (act on a repo/terminal) and from proactive work agents (Duet) by acting on arbitrary third-party GUIs.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">GPT-6.3 Astra</a> — EVOLVING (first seen 2026-12-12)</div><p>Capability story is shifting from benchmark parity to generative *engineering* output: independently corroborated autonomous C++/Blender/Three.js project generation (Willison, #1 HN Dec 15). Persistent 24 h mode is now a formal Artificial Analysis effort tier. System-card caveats (&ldquo;proceeds without asking,&rdquo; Critical cyber) still govern unattended-loop deployment.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=50902382">AI cryptanalysis / AI original research</a> — EVOLVING (first seen 2026-12-04)</div><p>Extended this cycle from cryptographic-attack discovery into pure mathematics: OpenAI&rsquo;s Beal&rsquo;s-Conjecture preprint and MIT-hosted verification of Claude-authored Lean proofs (Alp&ouml;ge). Combined with DeepSeek&rsquo;s published RSI-capability benchmarks, the &ldquo;models do original research&rdquo; signal is now multi-domain and partially formal-verified.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">Pace the frontier / RSI speed limit</a> — EVOLVING (first seen 2026-12-01, 8 sightings)</div><p>The lineage (Amodei essay &rarr; Schiff MONITOR Act &rarr; Microsoft proposal &rarr; CA AB 1 &rarr; CA Executive Order) now has vendor-side empirical fuel: DeepSeek publishes RSI-capability benchmarks measuring the exact AI-builds-AI loop the policy targets. Open-weight RSI measurement is a new data source for the debate.</p></div>
+
+<div class="section-title">Trend Deltas</div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>DeepSeek-V4.1-Flash-1214</strong> — first seen today; entered tracking (open-weight CUA, dual NVIDIA/Ascend training, RSI benchmarks).</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>OpenAI Skydive</strong> — first seen today; entered tracking (live-stream computer-use interface).</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>TRACE Act (H.R. 11301)</strong> — first seen today; entered tracking (open-weight download ID/registration gate).</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Scoped Accessibility permissions (macOS 27.3)</strong> — first seen today; entered tracking (CUA deployment tax).</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>GPT-6.3 Astra</strong> — accelerating vs. prior sightings (first seen 2026-12-12, 3 sightings); generative-engineering output now independently corroborated.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>AI cryptanalysis</strong> — accelerating (first seen 2026-12-04, 5+ sightings); extended from crypto into pure-math original research.</div></div>
+<div class="long-row"><div class="long-icon">&#8593;</div><div><strong>Pace the frontier</strong> — up (first seen 2026-12-01, 8 sightings); DeepSeek RSI benchmarks add vendor-side empirical fuel.</div></div>
+<div class="long-row"><div class="long-icon">&#8594;</div><div><strong>Qwen4-35B-A3B</strong> — flat (first seen 2026-12-05, 6+ sightings); local-inference inflection holding, now scored across effort tiers on AA.</div></div>
+<div class="long-row"><div class="long-icon">&#8681;</div><div><strong>GPT-6.2 Sol</strong> — going quiet / superseded (first seen 2026-12-01, 9 sightings); replaced by 6.3 Astra as flagship; GPT-5.6 still retires Dec 23.</div></div>
+
+<div class="section-title">Strategic Implications</div>
+<div class="implication-block"><div class="implication-type">Adopt</div><p>Adapt macOS desktop agents to per-target scoped Accessibility permissions now — macOS 27.3 is live and partial-authorization failures are already shipping bugs. Treat GPT-6.3 Astra as the OpenAI default and budget deterministic external gates for its Persistent 24 h loops and &ldquo;proceeds without asking&rdquo; behavior.</p></div>
+<div class="implication-block"><div class="implication-type">Trial</div><p>DeepSeek-V4.1-Flash-1214 as an open-weight CUA / dual-stack self-host pilot (it runs in the Claude Code/Codex/OpenCode harnesses you already use) and Skydive for Pro/Business-Premium desktop automation R&amp;D. Require independent harness scores before routing production traffic to either.</p></div>
+<div class="implication-block"><div class="implication-type">Watch</div><p>The TRACE Act&rsquo;s derivative-model clause (it could capture your fine-tunes of covered models), AI-math proof verification outcomes (Beal&rsquo;s, Alp&ouml;ge-Claude Lean), and any legislative response to DeepSeek&rsquo;s published RSI-capability benchmarks. Maintain open-weight distribution resilience (deterministic BitTorrent packing, mirrors) as download-gate risk rises.</p></div>
+<div class="implication-block"><div class="implication-type">30-90 Day Watchlist</div><p>Independent OSWorld/Terminal-Bench harness scores for DeepSeek-V4.1-Flash-1214; whether Skydive&rsquo;s live-stream CUA pattern propagates to an API; GA of AWS Greenlight and Anthropic Skills-over-MCP Enterprise; the first enforced action under DeepSeek&rsquo;s conditional-release policy or the TRACE Act; NVIDIA Nemotron 4 Super (due early 2027) versus the open-weight cohort.</p></div>
+
+<div class="sources-section"><h2>Sources</h2><ol class="sources-list">
+  <li><span class="src-num">[1]</span><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek API Docs &mdash; &ldquo;DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位&rdquo;</a></li>
+  <li><span class="src-num">[2]</span><a href="https://api-docs.deepseek.com/zh-cn/updates/">DeepSeek API Docs &mdash; Update changelog (V4.1-Flash-1214)</a></li>
+  <li><span class="src-num">[3]</span><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Hugging Face &mdash; deepseek-ai/DeepSeek-V4.1-Flash-1214 weights</a></li>
+  <li><span class="src-num">[4]</span><a href="https://news.ycombinator.com/item?id=50889013">Hacker News &mdash; &ldquo;DeepSeek-v4.1-Flash-1214&rdquo; (2,176 points)</a></li>
+  <li><span class="src-num">[5]</span><a href="https://openai.com/index/meet-skydive/">OpenAI &mdash; &ldquo;Meet Skydive&rdquo;</a></li>
+  <li><span class="src-num">[6]</span><a href="https://news.ycombinator.com/item?id=50895017">Hacker News &mdash; &ldquo;Skydive&rdquo; (1,436 points)</a></li>
+  <li><span class="src-num">[7]</span><a href="https://www.recall.ai/blog/ax-app-access">Recall.ai &mdash; &ldquo;macOS 27.3: Breaking Changes to Accessibility APIs&rdquo;</a></li>
+  <li><span class="src-num">[8]</span><a href="https://news.ycombinator.com/item?id=50899045">Hacker News &mdash; macOS 27.3 accessibility change</a></li>
+  <li><span class="src-num">[9]</span><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/">Simon Willison&rsquo;s Weblog &mdash; &ldquo;GPT-6.3 Astra is a beast at video creation and 3D modeling&rdquo;</a></li>
+  <li><span class="src-num">[10]</span><a href="https://news.ycombinator.com/item?id=50899404">Hacker News &mdash; Willison on GPT-6.3 Astra (631 points, #1 Dec 15)</a></li>
+  <li><span class="src-num">[11]</span><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">Artificial Analysis &mdash; &ldquo;GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task&rdquo;</a></li>
+  <li><span class="src-num">[12]</span><a href="https://artificialanalysis.ai/">Artificial Analysis &mdash; homepage / index &amp; changelog (Dec 2026)</a></li>
+  <li><span class="src-num">[13]</span><a href="https://osaidefense.org/campaigns/stop-the-trace-act/">OSAI Defense &mdash; &ldquo;Tell Congress: No ID Checks for Open Models&rdquo; (TRACE Act, H.R. 11301)</a></li>
+  <li><span class="src-num">[14]</span><a href="https://news.ycombinator.com/item?id=50892409">Hacker News &mdash; &ldquo;Tell Congress: No ID Checks for Open Models&rdquo; (494 points)</a></li>
+  <li><span class="src-num">[15]</span><a href="https://news.ycombinator.com/item?id=50902382">Hacker News &mdash; &ldquo;Beal&rsquo;s Conjecture Solved [pdf]&rdquo; (OpenAI math preprint)</a></li>
+  <li><span class="src-num">[16]</span><a href="https://math.mit.edu/~drew/alpoge-anon-claude/index.html">MIT Math &mdash; &ldquo;Verification of the Alp&ouml;ge&ndash;Anonymous&ndash;Claude Lean Proofs&rdquo;</a></li>
+  <li><span class="src-num">[17]</span><a href="https://news.ycombinator.com/item?id=50899093">Hacker News &mdash; MIT verification of Claude Lean proofs (106 points)</a></li>
+  <li><span class="src-num">[18]</span><a href="https://nu-mcp.nubank.com.br/?lang=en">Nubank &mdash; MCP server for AI agents</a></li>
+  <li><span class="src-num">[19]</span><a href="https://news.ycombinator.com/item?id=50899739">Hacker News &mdash; Nubank MCP server (59 points)</a></li>
+  <li><span class="src-num">[20]</span><a href="https://artificialanalysis.ai/models/mai-code-2-1">Artificial Analysis &mdash; MAI Code 2.1 (Microsoft, released Dec 10)</a></li>
+  <li><span class="src-num">[21]</span><a href="https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint">Artificial Analysis &mdash; &ldquo;Evaluating a Beam 2.0 Pre-RL Checkpoint&rdquo;</a></li>
+  <li><span class="src-num">[22]</span><a href="https://deploymentsafety.openai.com/gpt-6-3-astra">OpenAI Deployment Safety &mdash; GPT-6.3 Astra system card</a></li>
+</ol></div>
+<div class="footer"><a href="../index.html">AI Engineering Intelligence</a> &nbsp;&middot;&nbsp; 2026-12-15 &nbsp;&middot;&nbsp; Automated daily run &nbsp;&middot;&nbsp; Signal over noise</div>
+</body>
+</html>
