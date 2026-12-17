@@ -1,8 +1,8 @@
 [
   {
     "date": "2026-12-17",
-    "title": "AI Engineering Intelligence — Thursday, December 17, 2026",
-    "summary": "The day's top signal is \"postmortems-as-eval-set\" — turning production incidents and operator corrections into private, anti-contamination eval suites, with Vercel evidence that frontier models collapse to 8-42% pass@1 on hard private tasks they ace publicly. It arrives against a sharply negative sentiment backdrop: an HN #2 backlash against unreviewed Claude output flooding Slack/Jira, a math-community condemnation of obfuscated Lean-proof releases from unreleased Claude, Opus 5.5 over-refusing local-model research, and the SAFE AI Act threatening frontier open-weight release with downstream liability.",
+    "title": "AI Engineering Intelligence — Wednesday, December 17, 2026",
+    "summary": "The highest-signal development today is the crystallization of \"postmortems-as-eval-set\" — converting production failures into private, anti-contamination eval suites — backed by Vercel data showing smaller models scoring ~100% on public benchmarks collapse to 0-4% on private suites. A parallel HN #2 backlash (1,559 pts) named the social-layer failure mode of agent adoption: unreviewed AI output flooding collaboration channels.",
     "url": "briefings/briefing-2026-12-17.html"
   },
   {
