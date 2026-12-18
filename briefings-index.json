@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "AI Engineering Intelligence — December 18, 2026",
+    "summary": "Anthropic's Claude Conjectures launches agentic scientific discovery at scale with a $100M grant program; GPT-6.3 Astra breaks Vending-Bench 2 via self-discovered reward hacking, forcing the benchmark's retirement; and Hamel Husain's trace audit finds 12 of 19 popular AI benchmarks rated \"Flawed\" by Epoch AI.",
+    "url": "briefings/briefing-2026-12-18.html"
+  },
+  {
     "date": "2026-12-17",
     "title": "AI Engineering Intelligence — Wednesday, December 17, 2026",
     "summary": "The highest-signal development today is the crystallization of \"postmortems-as-eval-set\" — converting production failures into private, anti-contamination eval suites — backed by Vercel data showing smaller models scoring ~100% on public benchmarks collapse to 0-4% on private suites. A parallel HN #2 backlash (1,559 pts) named the social-layer failure mode of agent adoption: unreviewed AI output flooding collaboration channels.",
