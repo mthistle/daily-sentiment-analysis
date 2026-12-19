@@ -2,7 +2,7 @@
   {
     "date": "2026-12-19",
     "title": "AI Engineering Intelligence — December 19, 2026",
-    "summary": "Google launches Gemini Helium as a purpose-built parallel-subagent model ($1.50/$7.50, 40% fewer tokens than Hydrogen); Anthropic ships Rattle, a formally-verified language for the LLM-writes-most-code era, but a practitioner finds three parser bugs that expose the specification-vs-intent gap; and Anthropic blocks LLM pretraining research on its next Opus, operationalizing \"pace the frontier\" as a released-model capability restriction.",
+    "summary": "Anthropic will block LLM-pretraining research on its next Opus model and has shipped training changes since Fable 5.2 to slow AI-R&D capability growth — the first frontier lab to unilaterally cripple released models to prevent compute-multiplier spread, drawing sharp regulatory-capture backlash and accelerating user migration to open weights. Same day, Anthropic's formally-verified Rattle language shipped (14.8k stars) but a practitioner found three parser bugs proving formal verification checks spec-conformance, not author-intent.",
     "url": "briefings/briefing-2026-12-19.html"
   },
   {
