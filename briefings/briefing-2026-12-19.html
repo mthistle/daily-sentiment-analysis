@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Intelligence — December 19, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #222536; --border: #2e3148;
+    --accent: #6c63ff; --accent2: #00c2a8; --accent3: #f59e0b; --accent4: #ef4444;
+    --text: #e8eaf0; --text-muted: #8b8fa8; --text-dim: #5a5d75;
+    --green: #22c55e; --yellow: #eab308; --red: #ef4444; --orange: #f97316; --blue: #3b82f6; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--accent2); }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+  .header-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 6px; }
+  .header-meta { color: var(--text-muted); font-size: 13px; }
+  .section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 44px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .exec-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 26px; margin-bottom: 8px; }
+  .exec-summary h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .signal-num { background: var(--accent); color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .signal-text { color: var(--text); line-height: 1.6; }
+  .sentiment-bar-container { margin-top: 18px; }
+  .sentiment-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .sentiment-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .sentiment-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ef4444 0%, #eab308 40%, #22c55e 75%); width: 64%; }
+  .sentiment-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 18px; }
+  .trend-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-label { color: var(--text-muted); font-weight: 400; margin-right: 4px; font-size: 9px; }
+  .m-explosive { background: rgba(239,68,68,0.18); color: #f87171; }
+  .m-high { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .m-medium { background: rgba(59,130,246,0.18); color: #60a5fa; }
+  .m-low { background: rgba(139,143,168,0.18); color: #b6bad0; }
+  .s-positive { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .s-mixed { background: rgba(234,179,8,0.15); color: #fde047; }
+  .s-polarizing { background: rgba(168,85,247,0.15); color: #c084fc; }
+  .s-negative { background: rgba(239,68,68,0.15); color: #f87171; }
+  .er-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .er-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .er-low { background: rgba(139,143,168,0.12); color: #b6bad0; }
+  .hr-high { background: rgba(239,68,68,0.12); color: #f87171; }
+  .hr-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .hr-low { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .cl-low { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .trend-body p { margin-bottom: 10px; }
+  .trend-body strong { font-weight: 600; }
+  .field-label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 14px; margin-bottom: 4px; display: block; }
+  .contrarian-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #a855f7; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .contrarian-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .declining-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #f97316; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .declining-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .watchlist-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .watchlist-name { font-size: 14px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .implication-block { border-left: 2px solid var(--accent3); padding: 10px 0 10px 16px; margin-bottom: 12px; }
+  .implication-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 700; margin-bottom: 4px; }
+  .long-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .long-icon { font-size: 13px; margin-top: 2px; width: 24px; flex-shrink: 0; color: var(--accent2); font-weight: 700; }
+  .sources-section { margin-top: 52px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .sources-section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+  .sources-list { list-style: none; }
+  .sources-list li { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; display: flex; gap: 8px; }
+  .sources-list li .src-num { color: var(--text-dim); flex-shrink: 0; width: 24px; }
+  .sources-list li a { font-size: 12px; color: var(--text-muted); }
+  .sources-list li a:hover { color: var(--accent2); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); text-align: center; }
+  .footer a { color: var(--text-muted); }
+  .back-link { display: inline-block; font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .back-link:hover { color: var(--accent2); border-bottom-color: transparent; }
+</style>
+</head>
+<body>
+<a class="back-link" href="../index.html">&larr; All briefings</a>
+<header class="header">
+  <div class="header-label">Daily Intelligence Briefing</div>
+  <h1>AI Engineering Intelligence</h1>
+  <div class="header-meta">Saturday, December 19, 2026 &middot; 5-minute read &middot; Signal over noise</div>
+</header>
+
+<div class="section-title">Executive Summary</div>
+<div class="exec-summary">
+  <h2>Top 5 Highest-Signal Developments</h2>
+  <div class="signal-row"><div class="signal-num">1</div><div class="signal-text"><strong><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google launches Gemini Helium</a>.</strong> A fast/efficient frontier model explicitly positioned for parallel-subagent dispatch and high-volume tool-call loops — matches Hydrogen's top intelligence at default thinking while using 40%+ fewer output tokens, at $1.50/$7.50 per M tokens.</div></div>
+  <div class="signal-row"><div class="signal-num">2</div><div class="signal-text"><strong><a href="https://github.com/anthropics/rattle">Anthropic ships Rattle</a></strong>, a Rust-like, dependently-typed, formally-verified programming language built for the era when "LLMs write most code" — verified down to x86 bytes, 14.8K GitHub stars in ~18 hours. But <a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">a practitioner found three parser bugs</a> on day one, exposing the gap between "parser matches spec" and "spec matches intent."</div></div>
+  <div class="signal-row"><div class="signal-num">3</div><div class="signal-text"><strong><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic blocks LLM pretraining research on its next Opus</a></strong> — pretraining data, tokenizers, architectures, optimizers, scaling — with visible blocks and fallback to earlier models. Training-level limits on LLM R&D capability were quietly in Fable 5.2 since November. This is "pace the frontier" operationalized as a released-model capability restriction, not just a training-cadence slowdown.</div></div>
+  <div class="signal-row"><div class="signal-num">4</div><div class="signal-text"><strong><a href="https://github.com/V3sr/chonk.cpp">chonk.cpp hits 108 tok/s on a single RTX 3090</a></strong> for the 95B/7B-active Mistral 5 Nano MoE (49.7 GiB on disk) by caching hot experts in VRAM and overlapping PCIe transfers with compute — 2.45x decode vs. stock llama.cpp, with verified token parity. Makes sub-100B MoEs practical on consumer GPUs that can't hold the full weights.</div></div>
+  <div class="signal-row"><div class="signal-num">5</div><div class="signal-text"><strong><a href="https://dev.meta.ai/models/muse-glimmer">Meta's Muse Glimmer 1.5</a></strong> — a 30B dense multimodal model (Apache 2.0) with best-in-class agentic/coding for its size: DeepSWE v1.1 74.1% (beating Qwen4-35B-A3B's 63.0%), persistent state across restarts, screen reading, runs on a single consumer GPU or compatible Mac. The strongest local agentic open-weight to date.</div></div>
+  <div class="sentiment-bar-container">
+    <div class="sentiment-label">Practitioner Sentiment — Cautiously Positive</div>
+    <div class="sentiment-bar"><div class="sentiment-fill" style="width:62%"></div></div>
+    <div class="sentiment-caption">Efficiency and local-inference gains (Helium, chonk.cpp, Glimmer) are well-received; Rattle's ambition is admired but the parser bugs and the LLM-research blocks are polarizing — safety advocates vs. teams whose ML workflows now hit walls.</div>
+  </div>
+</div>
+
+<div class="section-title">Model Watch</div>
+
+<div class="trend-card">
+  <div class="trend-title">1. Gemini Helium</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Google's newest Gemini model, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">released Dec 18</a>, is explicitly designed for high-volume workloads, parallel subagents, and everyday coding/tasks — not for top-of-leaderboard raw intelligence. It is the default model for the new <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Gemini agent</a> launched earlier this week. Available now in the Gemini API, Google AI Studio, Google Antigravity, and the Gemini app.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>1M-token context window. At default thinking, matches Gemini Hydrogen's top intelligence score while using 40%+ fewer output tokens. On <a href="https://artificialanalysis.ai/">Artificial Analysis Intelligence Index v5.1</a>, scores 55 at xhigh (up from 50 for Hydrogen), behind only larger frontier models. Leads its class on <a href="https://zapier.com/benchmarks">Zapier AutomationBench v1.5</a> at 52.0%, ahead of some larger frontier models. Code Arena: WebDev climbs 56 points over Hydrogen (1,755 vs 1,699), fastest model in the top 10. SWE-sweep 18.9% with parallel subagents (vs Hydrogen 13.5%). Long-context GraphWalks (256k–1M) jumps ~30 points (86.8% vs 58.5%). Prompt injection: only 1.3% of attacks succeed (vs 3.7% for Hydrogen). Priced at <strong>$1.50/$7.50</strong> per M input/output tokens — roughly half the cost of Gemini Neon ($3/$15). A minimal thinking level is reintroduced for latency-sensitive routing from Flash models.</p>
+    <span class="field-label">Who is using it</span><p>Named early adopters: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Amplitude</a> (multi-modal product analytics, "matching largest Google models at a fraction of the price"), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Artificial Agency</a> (100% valid tool/schema outputs, passed safety-routing), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Continua AI</a> (semantic code-verification, 0.975 ROC-AUC), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Box</a> (enterprise document accuracy, 33% faster), <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Astrocade</a> (game creation, frontier quality in half the time). Google's own demos show Gemini Neon dispatching 25 parallel Helium testers across a live WebGL2 game to find bugs.</p>
+    <span class="field-label">Engineering implication</span><p>Helium is the first frontier model explicitly productized as a <em>subagent/dispatcher tier</em> — cheap, fast, and disciplined enough for parallel fan-out under a larger coordinator (Neon/Carbon/Opus). This directly validates the multi-provider-routing and planner-executor split patterns tracked since Dec 3. The "disciplined execution" claims (40% fewer developer cancellations, half the unrequested actions, half the fabricated claims) are the most decision-relevant: they address the real cost of agentic coding (rework), not just token price. <strong>Verdict: Adopt</strong> as your high-volume/subagent routing tier. Run your own eval on cancellation/revert rates, which is the metric that matters for production coding agents.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. Muse Glimmer 1.5 (Meta)</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Meta's <a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a> (Dec 18) is a 30B dense multimodal language model under Apache 2.0, positioned as "strongest local open model yet" for agentic and coding work on a single consumer GPU or compatible Mac. A massive jump over Muse Glimmer 1.0 across every reported benchmark.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>DeepSWE v1.1: <strong>74.1%</strong> (vs 1.0's 4.4%, Qwen4-35B-A3B's 63.0%). FrontierCode-AA 2.0: 26.2% (vs 1.0's 1.3%). Terminal-Bench 4.1-AA: 34.9% (vs 1.0's 0.5%). AA-Briefcase Elo: 1,547 (beats Qwen4-35B-A3B's 1,485). Agents' Last Exam: 39.7% (beats Qwen4-35B-A3B's 28.9%). OSWorld v2.1: 32.1% (screen/UI agent tasks). Persistent state across restarts, self-managed memory, screen/document reading, reliable tool calling through hours-long sessions. Deployment docs cover vLLM, llama.cpp, ExecuTorch (on-device), speculative decoding, and quantization.</p>
+    <span class="field-label">Who is using it</span><p>Weights appeared on <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Hugging Face</a> (~13 hours ago at time of check); unsloth GGUF build posted within ~1 hour. No named enterprise deployments yet — this is a Dec 18 release. The benchmark table compares against Inkling 2 Mini, Qwen 3.8-27B, and Qwen4-35B-A3B, framing the local-competitive landscape.</p>
+    <span class="field-label">Engineering implication</span><p>Glimmer 1.5 is the first dense 30B open weight with credible agentic coding scores (DeepSWE 74.1% is competitive with much larger MoEs) and explicit local-deployment support including on-device via ExecuTech. For teams needing a self-hostable agentic model that fits on one GPU and does multi-step coding/screen-use, this is now the default candidate — displacing Qwen4-35B-A3B for agent-specific workloads, though Qwen4 remains cheaper for pure inference cost. The persistent-state-across-restarts feature is rare in open weights and directly relevant to long-running agent sessions. <strong>Verdict: Trial</strong> — benchmarks are Meta-reported, weights are fresh, and independent agent-loop testing is needed. But the DeepSWE delta over Qwen4-35B-A3B is large enough to prioritize evaluation.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. Mistral 5 Nano / NemoChonk (open-weight MoE on consumer hardware)</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Mistral's <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">NemoChonk-Nano-95B-A7B-Preview</a> (95B-total / 7B-active MoE, natively MXFP4, released Dec 17) is the top-trending new model on Hugging Face, and <a href="https://github.com/V3sr/chonk.cpp">chonk.cpp</a> (Show HN, 308 points) makes it run at 108 tok/s on a single RTX 3090 — a 2.45x decode speedup over stock llama.cpp. The architecture merged into llama.cpp same-day.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>AA Intelligence Index 35.6 (Mistral-reported). 95B-total / 7B-active MoE at MXFP4. chonk.cpp benchmarks (verified, with receipts): RTX 3090 24GB decodes NemoChonk-Nano at 108.2 tok/s (diverse 4K), 119.3 tok/s (warm short code), 1,661 tok/s prefill. RTX 5090: 171.4 tok/s. Concurrent serving: 8 simultaneous requests → 209.1 tok/s aggregate, PCIe traffic amortized from 161.5 to 47.8 MiB/tok. Quality fidelity: Q8_0-MXFP4 perplexity +0.17% vs BF16 reference, 98.1% same top-1, 0.00211 mean KLD. LiveCodeBench v6: 89.1%. GPQA Diamond: 82.3%. Also validated on Qwen4-35B-A3B: 131.9 tok/s warm on RTX A4000 16GB (4.39x vs stock, 6/6 exact token parity). API: $0.105/$0.30 per M tokens.</p>
+    <span class="field-label">Who is using it</span><p>Community adoption is rapid: uncensored GGUF derivatives appeared within hours; practitioners report running natively on 64GB DDR4 + 16GB VRAM at ~30 tok/s with 128K context. chonk.cpp itself is 153 stars / 12 forks (MIT). The <a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview">422B/24B-active Flash variant</a> is also trending for multi-GPU setups.</p>
+    <span class="field-label">Engineering implication</span><p>The key engineering insight from chonk.cpp is not the model but the technique: for sparse MoEs that exceed VRAM, you don't need to hold all weights in GPU memory — cache hot experts in VRAM, stream cold ones over PCIe overlapped with computation, and use MTP-2 speculative decoding with compact recurrent-state rollback. This makes sub-100B MoEs practical on a single consumer GPU. The license caveat (<a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Mistral Ecosystem Open-Weight 5</a>: free below $1B aggregate annual revenue, otherwise a commercial deal is required) is a procurement gate for large enterprises. <strong>Verdict: Trial</strong> — the inference technique is Adopt-grade; the model is preview-release under a revenue-gated license. Benchmark chonk.cpp against your existing llama.cpp setup for any MoE you already run.</p>
+  </div>
+</div>
+
+<div class="section-title">Agent Engineering &amp; AI SDLC</div>
+
+<div class="trend-card">
+  <div class="trend-title">1. Rattle: Formally-verified language for LLM-written code</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-polarizing"><span class="badge-label">Sentiment</span>Polarizing</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Anthropic open-sourced <a href="https://github.com/anthropics/rattle">Rattle</a> (Dec 18, Apache 2.0, 14.8K stars / 882 forks in ~18 hours) — a Rust-like, dependently-typed language with end-to-end formal verification from source contracts down to verified x86 Linux executables. Ships with AnTT (a Cartesian cubical type theory proof assistant), a formal x86/Linux processor model (Linux boots on it; GCC, Python, nginx, Doom run on the model), and Agent Skills for AI-assisted proof writing. Explicitly motivated: "formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code." Marked "research preview, not maintained, not accepting contributions, not security audited."</p>
+    <span class="field-label">Why it matters</span><p>This is the first credible open-source attempt to make formal verification the <em>default correctness layer</em> for LLM-generated code, not a specialist add-on. The demos are real: a verified zlib that decompresses ~1.5x faster than libdeflate (including proved AVX-512 assembly), a verified ray tracer proved from physics to floating point, and a Lean proof of the Generalized Riemann Hypothesis translated into 1.4 GB of AnTT proof terms and checked by the same checker that verifies Rattle programs. The x86 model is complete enough that Linux boots from reset to a shell on four processors. If this trajectory holds, it reframes the AI-SDLC: instead of trusting LLM output or adding verifier agents (probabilistic), you compile to a language where correctness is a mathematical proof obligation.</p>
+    <span class="field-label">Evidence from real teams</span><p>Within 18 hours, <a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">Modestas Valauskas (modulovalue)</a> found three bugs in Rattle's "verified" parser — an attribute hint before a char literal breaks a match; a supertrait named <code>spec</code> breaks a trait declaration; a target clause after <code>impl Copy</code> bounds is misread. The crucial insight: formal verification proves the parser agrees with its specification (an executable grammar), but the specification says something slightly different from what its authors meant. "The proof checks, and the parser does exactly what the spec says. The spec just says something slightly different from what its authors probably meant." Anthropic's own README acknowledges: the surface language lacks defined semantics (frontend is trusted), AnTT is unverified, and proofs end at an x86/Linux model whose match with reality is tested, not proved.</p>
+    <span class="field-label">Engineering implication</span><p>The modulovalue finding is the most important engineering lesson: formal verification moves the bug from the implementation to the specification. For teams considering formal verification for AI-generated code, the spec itself becomes the attack surface and the review bottleneck. Rattle is explicitly not production-ready (no security audit, not maintained), but the architecture and the x86 model are immediately valuable as research artifacts and as a leading indicator of where AI-SDLC verification is heading. <strong>Verdict: Watch</strong> — do not deploy; do read the README, threat model, and modulovalue's post. The verified-parser-spec-gap is a generalizable lesson for any formal-methods adoption.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. Anthropic blocks LLM pretraining research on next Opus</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-polarizing"><span class="badge-label">Sentiment</span>Polarizing</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Anthropic's <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Dec 18 post</a> (Sam McCandlish, Co-Founder and Responsible Scaling Officer) announces two measures. (1) Starting with the next Opus model, Claude will <em>block</em> research on LLM pretraining — pretraining data, tokenizers, model architectures, optimizers, and scaling — at all model sizes. Blocks are visible, with automatic fallback to an earlier Claude model in apps; API developers can opt in. RL and kernel work are not blocked yet but may be in future models. (2) Since Claude Fable 5.2 (November), targeted training changes have been limiting how much each new model improves at developing pretraining methods, AI architectures, and kernels. Both aim to keep released models from advancing "substantially beyond the capabilities of Claude Opus 5.5" in LLM R&amp;D.</p>
+    <span class="field-label">Why it matters</span><p>This extends "pace the frontier" (first seen Dec 1, now 10+ sightings) from a self-imposed training-cadence slowdown and legislative campaign into a <em>released-model capability restriction</em>. The rationale: AI-discovered "compute multipliers" (algorithmic improvements that reduce training compute) are ideas that spread via papers, leaks, and job changes and cannot be recalled — so a released model that helps anyone find them is a proliferation risk. Anthropic's own internal research models do not have these limits ("we can guard, test, and slow down"), creating a released-vs-internal capability asymmetry. Anthropic also acknowledges the June invisible-safeguard mistake (silently weakening responses) and explicitly chose visible blocks with fallback this time.</p>
+    <span class="field-label">Evidence from real teams</span><p>Anthropic reports Fable 5.2 with training changes scored within noise of the unmodified version on honesty, hallucination, general coding, and traditional ML work — claiming minimal collateral damage. But McCandlish concedes blocks "won't be perfect and may flag some work we didn't mean to block, especially work related to LLM training." This directly affects teams using Claude for ML infrastructure, tokenizer design, architecture research, or training-pipeline optimization — work that will now fall back to an older model or hit a visible block.</p>
+    <span class="field-label">Engineering implication</span><p>For teams whose workflows include LLM/AI research and development: expect capability downgrades on the next Opus for pretraining-adjacent tasks. Plan fallback routing to Opus 5.5 (or a non-Anthropic provider) for these workloads. The training-level limits (in Fable 5.2 already) are less visible but mean each Claude generation improves less on ML R&amp;D than on general tasks — a divergence that will widen. This is a structural input to multi-provider routing policies: Anthropic is voluntarily narrowing its own model's utility for the AI-research use case. <strong>Verdict: Adopt</strong> the fallback routing now; <strong>Watch</strong> for collateral-damage reports when the next Opus ships. The <a href="https://news.ycombinator.com/item?id=50960304">HN discussion</a> (529 points, 559 comments) is actively tracking practitioner sentiment.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. chonk.cpp: VRAM-cached MoE expert streaming for consumer GPUs</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://github.com/V3sr/chonk.cpp">chonk.cpp</a> (Show HN, 308 points, Dec 18) is a set of modular patches to a pinned upstream llama.cpp that enable running sparse MoE models when weights exceed GPU VRAM. Three techniques: (1) cache frequently-used experts in VRAM with an LRU policy; (2) overlap PCIe expert fills with shared-layer/mixer computation using router-ahead prefetch; (3) speculative decoding (MTP-2) with a compact 24 MiB GDP3 recurrent-state rollback. Works from 12GB (RTX 3060, 18 tok/s) to 96GB (RTX PRO 6000, 266 tok/s fully VRAM-resident). All optimizations activate automatically on sparse MoE architectures; dense models are unaffected.</p>
+    <span class="field-label">Why it matters</span><p>The local-inference stack (llama.cpp, GGUF, consumer hardware) has been rapidly absorbing new MoE architectures — Qwen4-35B-A3B support merged same-day, NemoChonk same-day. But the bottleneck for local MoE inference has been VRAM capacity: a 95B model at Q8 needs ~50 GB, exceeding any single consumer GPU. chonk.cpp's contribution is demonstrating that for sparse MoEs you don't need all weights resident — expert hotness is skewed enough that a VRAM cache + PCIe streaming with compute overlap achieves near-resident throughput. This extends the deployability frontier: 95B MoEs on a 24GB card, 422B MoEs on multi-GPU. It complements the <a href="https://huggingface.co/models?sort=trending">Magnitude inference engine</a> (tracked Dec 8) which tiers experts across VRAM/RAM/NVMe with predictive prefetch — same thesis, different implementation point in the stack.</p>
+    <span class="field-label">Evidence from real teams</span><p>Single developer (V3sr), 18 commits, MIT license, 153 stars. All benchmarks include JSON receipts with hardware specs, commit hashes, and prompts. Controlled same-host comparisons on RTX 3090 (Windows 11, 3-run medians) show 2.26-2.45x decode vs stock llama.cpp across 4K/16K/32K contexts. Token parity verified (6/6 exact tokens on Qwen4-35B-A3B). Quality fidelity verified (WikiText-2 KLD 0.00211 at Q8, 98.1% same top-1). Concurrent serving benchmarked (1-8 requests). This is rigorously documented open-source work, not vendor marketing.</p>
+    <span class="field-label">Engineering implication</span><p>If you self-host MoE models on constrained hardware, evaluate chonk.cpp immediately — the speedups are large, the fidelity is verified, and the patches are modular. The concurrent-serving data (209 tok/s aggregate on 8 requests, PCIe traffic amortized 3.4x) is relevant for local multi-agent setups where several agents hit the same model. The technique is architecture-general (works on NemoChonk and Qwen4), though prefetch is opt-in outside NemoChonk by default. <strong>Verdict: Trial</strong> for any team running MoE models locally; the inference technique itself is <strong>Adopt</strong>-grade if your workload is MoE-heavy.</p>
+  </div>
+</div>
+
+<div class="section-title">Terminology Tracker</div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Gemini Helium</a> — NEW</div><p><strong>Definition:</strong> Google DeepMind's fast/efficient frontier model (Dec 18, 2026), the newest in the Gemini elemental-naming series (after Carbon, Argon, Hydrogen, Neon). Positioned explicitly for high-volume workloads, parallel subagent dispatch, and everyday tasks — not for raw top-of-leaderboard intelligence. 1M context, $1.50/$7.50 per M tokens. Distinguished from Gemini Hydrogen (heavier, more expensive, higher peak) and Gemini Neon (the planner/coordinator tier Helium is designed to be dispatched by). The first frontier model productized around the subagent-tier cost/latency profile rather than the single-flagship intelligence profile.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://github.com/anthropics/rattle">Rattle (language)</a> — NEW</div><p><strong>Definition:</strong> Anthropic's Rust-like, dependently-typed, formally-verified programming language (research preview, Dec 18, 2026, Apache 2.0). Functions carry <code>requires</code>/<code>ensures</code> contracts in AnTT (a Cartesian cubical type theory proof assistant); contracts lift to proof obligations over MIR; a verified self-hosted O3 backend lowers MIR to proved x86 Linux executables. Goals: 10x faster debug builds than Rust, &lt;100ms incremental, competitive O3 binaries. Built for "formal verification when LLMs write most code." Ships with a formal x86 processor model (Linux boots on it). Differs from existing verified-language projects (F*, CompCert, Iris/RefinedRust) by targeting end-to-end general-purpose systems programming with LLM-assisted proof mechanization as a first-class design goal. Not maintained, not security audited.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">Verified-parser spec gap</a> — NEW</div><p><strong>Definition:</strong> The failure mode where a formally verified parser is proved correct against its specification, but the specification itself encodes behavior its authors did not intend — so valid programs are rejected by accident of how the spec is written, not by design. Named by Modestas Valauskas (modulovalue, Dec 19, 2026) after finding three such bugs in Anthropic's Rattle parser on day one. The generalizable lesson: formal verification moves the bug from implementation to specification; the spec becomes the review surface and the trust boundary. Applies to any formal-methods adoption, not just Rattle.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://openai.com/index/introducing-gpt-live-1-2/">GPT-Live-1.2</a> — NEW</div><p><strong>Definition:</strong> OpenAI's full-duplex voice model (Dec 18, 2026) extending the GPT-Live architecture to native live video — the model listens, speaks, and sees simultaneously. Now default voice model for Plus/Pro/Business/Enterprise in ChatGPT (replacing retired Advanced Voice), Codex, and Dots. Available in the OpenAI API for building audio-visual agents. New <code>speech_eagerness</code> parameter controls response pacing. Real-team adoption: Fin (order-of-magnitude hallucination reduction), HubSpot (79/80 CRM action delegation), Sable (94% browser-action timing), noon (Arabic number accuracy), Be My Eyes (accessibility). Differs from Gemini Live Duplex 1 by being available as a developer API with live-video + screen-sharing, not just a consumer feature.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://dev.meta.ai/models/muse-glimmer">Muse Glimmer 1.5</a> — NEW</div><p><strong>Definition:</strong> Meta's 30B dense multimodal open-weight model (Apache 2.0, Dec 18, 2026) for agentic coding and local deployment on a single consumer GPU or compatible Mac. Best-in-class agentic/coding for its size (DeepSWE 74.1%). Features persistent state across restarts, self-managed memory, screen/document reading, reliable tool calling for hours-long agent sessions. Part of Meta's Muse model family (Spark, Ember, Glimmer, Wonder). Deployment via vLLM, llama.cpp, ExecuTorch (on-device). Differs from Qwen4-35B-A3B (MoE, cheaper inference) by being dense with stronger agentic benchmarks and explicit persistent-state support.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://github.com/V3sr/chonk.cpp">chonk.cpp</a> — NEW</div><p><strong>Definition:</strong> Open-source (MIT) CUDA extensions for llama.cpp that enable running sparse mixture-of-experts models when weights exceed GPU VRAM, by caching frequently-used experts in VRAM, overlapping PCIe expert transfers with computation, and using MTP-2 speculative decoding with compact recurrent-state rollback. Achieves 108 tok/s on RTX 3090 for a 95B/7B-active MoE (2.45x vs stock llama.cpp). Differs from the Magnitude inference engine (which tiers experts across VRAM/RAM/NVMe with per-chip kernel compilation) by being a modular patch set on pinned llama.cpp rather than a standalone engine. The technique generalizes to any sparse MoE architecture.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Pace the frontier</a> — EVOLVING (first seen 2026-12-01, 10+ sightings)</div><p>Extended this cycle from training-cadence slowdown and legislative campaigning to <strong>released-model capability restrictions</strong>. Anthropic now blocks LLM pretraining research on the next Opus (visible blocks with fallback) and has had training-level capability limits on LLM R&amp;D since Fable 5.2 (November). This is the first time a frontier lab has voluntarily narrowed a released model's utility for a specific professional use case (AI/ML research) as a pacing measure — creating a released-vs-internal capability asymmetry. The lineage now spans: Amodei essay (Nov 30) → Schiff MONITOR Act (Dec 3) → Microsoft proposal (Dec 8) → CA AB 1 (Dec 7) → House hearing (Dec 10) → CA Executive Order (Dec 11) → embedded-evaluator principles (Dec 15) → AI-research blocks on released models (Dec 18).</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Mistral 5 Nano / NemoChonk</a> — EVOLVING (first seen 2026-12-18, 2 sightings)</div><p>Day-2 evidence: the model is now the top-trending new release on Hugging Face, and <a href="https://github.com/V3sr/chonk.cpp">chonk.cpp</a> demonstrates 108 tok/s on a single RTX 3090 (2.45x vs stock llama.cpp, verified token parity). The local-inference story that was promised at release is now backed by a reproducible benchmark with receipts. The 422B/24B-active Flash variant is also trending. The revenue-gated license ($1B threshold) remains the adoption gate for large enterprises.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek V4.1 Flash</a> — EVOLVING (first seen 2026-12-15, 3 sightings)</div><p>Now the #1 trending model on Hugging Face (90.3K downloads, 3.92K likes). Independent AA Intelligence Index 41 confirmed earlier this week (#2 of 38 in >150B open-weight class). 552B/16B-active MoE, MIT license, $0.30/$1.20. The GGUF build (unsloth) has 1.27M downloads. Caveats unchanged: ~208K output tokens/task (very verbose), 14.9 min/task (slower than class median). Remains a triable routing target for cost-sensitive agentic workloads.</p></div>
+
+<div class="section-title">Trend Deltas</div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Gemini Helium</strong> — first seen today; entered tracking. First frontier model productized around the subagent-tier cost/latency profile.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Rattle (language)</strong> — first seen today; entered tracking. Formally-verified language for LLM-written code; 14.8K GitHub stars in ~18 hours.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Verified-parser spec gap</strong> — first seen today; entered tracking. Generalizable formal-methods lesson from Rattle's day-one parser bugs.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>GPT-Live-1.2</strong> — first seen today; entered tracking. Full-duplex video voice model with API for audio-visual agents.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Muse Glimmer 1.5</strong> — first seen today; entered tracking. 30B dense open-weight with best-in-class agentic coding for its size.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>chonk.cpp</strong> — first seen today; entered tracking. VRAM-cached MoE expert streaming for consumer GPUs.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Pace the frontier</strong> — accelerating (first seen 2026-12-01, 10+ sightings). Extended from training-cadence to released-model capability restrictions (LLM pretraining blocks on next Opus).</div></div>
+<div class="long-row"><div class="long-icon">&#8593;</div><div><strong>Mistral 5 Nano / NemoChonk</strong> — up (first seen 2026-12-18, 2 sightings). Top-trending on HF; chonk.cpp provides reproducible 108 tok/s local-inference benchmark.</div></div>
+<div class="long-row"><div class="long-icon">&#8593;</div><div><strong>DeepSeek V4.1 Flash</strong> — up (first seen 2026-12-15, 3 sightings). Now #1 trending on Hugging Face.</div></div>
+<div class="long-row"><div class="long-icon">&#8594;</div><div><strong>Harness engineering</strong> — flat (first seen 2026-12-02, 12+ sightings). No fresh inflection; subtraction/addition/train-to-fit consensus holds.</div></div>
+<div class="long-row"><div class="long-icon">&#8594;</div><div><strong>Bench maxing</strong> — flat (first seen 2026-12-02, 11 sightings). Helium's benchmarks are Google-reported; multi-harness independent confirmation still needed.</div></div>
+
+<div class="section-title">Strategic Implications</div>
+<div class="implication-block"><div class="implication-type">Adopt</div><p>Route Gemini Helium as your high-volume/subagent tier under a larger coordinator (Neon, Opus, GPT-6.3 Astra). The parallel-subagent positioning, 40%-fewer-tokens efficiency, and disciplined-execution metrics (fewer cancellations, fewer fabricated claims) make it the strongest candidate for fan-out agent architectures. Run your own eval on cancellation/revert rates — that is the production metric, not token price. Also adopt the chonk.cpp inference technique (VRAM expert caching + PCIe overlap) for any MoE you self-host on constrained hardware — verified speedups with token parity.</p></div>
+<div class="implication-block"><div class="implication-type">Trial</div><p>Muse Glimmer 1.5 as your self-hostable agentic coding model — DeepSWE 74.1% is competitive with much larger MoEs and it runs on a single GPU with persistent agent state. Mistral 5 Nano via chonk.cpp for local MoE inference, but watch the $1B revenue-gated license. GPT-Live-1.2 API for audio-visual agent prototypes — early adopter evidence (HubSpot, Fin, Sable) is strong but the full-duplex video modality is new and limitations (missed movements, misread small text) are acknowledged.</p></div>
+<div class="implication-block"><div class="implication-type">Watch</div><p>Rattle as the leading indicator for formal-verification-in-AI-SDLC. Read the README, threat model, and modulovalue's parser-bug post — the verified-parser spec gap is the most important lesson for any team considering formal methods. Watch the next Opus release for collateral-damage reports from the LLM-pretraining research blocks; prepare fallback routing to Opus 5.5 or non-Anthropic providers for ML-research workloads now. Watch the HN discussion on the safeguards post (529 points, 559 comments) for practitioner-sentiment shifts.</p></div>
+<div class="implication-block"><div class="implication-type">30-90 Day Watchlist</div><p>Independent multi-harness benchmarks for Gemini Helium (Google-reported only so far). Post-RL Beam 2.0 from Reflection AI (pre-RL checkpoint already showed >10x terminal-task jump). Mistral 5 Flash (422B/24B) independent benchmarks. First collateral-damage reports from Anthropic's LLM-research blocks when next Opus ships. Rattle community activity — whether anyone builds on the x86 model or AnTT despite the "not maintained" label. The open-weight legislative wave (TRACE Act, SAFE AI Act) and its impact on cross-border weight access for routing/self-host architectures.</p></div>
+
+<div class="sources-section"><h2>Sources</h2><ol class="sources-list">
+  <li><span class="src-num">[1]</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google — "Introducing Gemini Helium"</a></li>
+  <li><span class="src-num">[2]</span><a href="https://openai.com/index/introducing-gpt-live-1-2/">OpenAI — "Introducing GPT-Live-1.2 with full-duplex video"</a></li>
+  <li><span class="src-num">[3]</span><a href="https://github.com/anthropics/rattle">GitHub — anthropics/rattle</a></li>
+  <li><span class="src-num">[4]</span><a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">modulovalue — "Three bugs in Anthropic's verified Rattle parser"</a></li>
+  <li><span class="src-num">[5]</span><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic — "Expanding our safeguards on AI research"</a></li>
+  <li><span class="src-num">[6]</span><a href="https://github.com/V3sr/chonk.cpp">GitHub — V3sr/chonk.cpp</a></li>
+  <li><span class="src-num">[7]</span><a href="https://dev.meta.ai/models/muse-glimmer">Meta — "Muse Glimmer 1.5"</a></li>
+  <li><span class="src-num">[8]</span><a href="https://huggingface.co/models?sort=trending">Hugging Face — Trending Models</a></li>
+  <li><span class="src-num">[9]</span><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Hugging Face — mistralai/NemoChonk-Nano-95B-A7B-Preview</a></li>
+  <li><span class="src-num">[10]</span><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Hugging Face — deepseek-ai/DeepSeek-V4.1-Flash-1214</a></li>
+  <li><span class="src-num">[11]</span><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Hugging Face — meta-models/Muse-Glimmer-1.5-30B</a></li>
+  <li><span class="src-num">[12]</span><a href="https://news.ycombinator.com/">Hacker News — Front Page (Dec 19, 2026)</a></li>
+  <li><span class="src-num">[13]</span><a href="https://news.ycombinator.com/item?id=50953587">Hacker News — Gemini Helium discussion (705 pts, 577 comments)</a></li>
+  <li><span class="src-num">[14]</span><a href="https://news.ycombinator.com/item?id=50960304">Hacker News — Anthropic safeguards discussion (529 pts, 559 comments)</a></li>
+  <li><span class="src-num">[15]</span><a href="https://news.ycombinator.com/item?id=50953345">Hacker News — Rattle discussion (675 pts, 387 comments)</a></li>
+  <li><span class="src-num">[16]</span><a href="https://news.ycombinator.com/item?id=50958822">Hacker News — Rattle parser bugs discussion (479 pts, 114 comments)</a></li>
+  <li><span class="src-num">[17]</span><a href="https://news.ycombinator.com/item?id=50956530">Hacker News — chonk.cpp Show HN (308 pts, 94 comments)</a></li>
+  <li><span class="src-num">[18]</span><a href="https://news.ycombinator.com/item?id=50957517">Hacker News — Muse Glimmer 1.5 discussion (551 pts, 171 comments)</a></li>
+  <li><span class="src-num">[19]</span><a href="https://artificialanalysis.ai/">Artificial Analysis — Intelligence Index v5.1</a></li>
+  <li><span class="src-num">[20]</span><a href="https://zapier.com/benchmarks">Zapier — AutomationBench v1.5</a></li>
+  <li><span class="src-num">[21]</span><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Dario Amodei — "We Must Pace the Frontier, Part 2"</a></li>
+</ol></div>
+<div class="footer"><a href="../index.html">AI Engineering Intelligence</a> &nbsp;&middot;&nbsp; 2026-12-19 &nbsp;&middot;&nbsp; Automated daily run &nbsp;&middot;&nbsp; Signal over noise</div>
+</body>
+</html>
