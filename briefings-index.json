@@ -2,7 +2,7 @@
   {
     "date": "2026-12-19",
     "title": "AI Engineering Intelligence — December 19, 2026",
-    "summary": "Anthropic ships Rattle, a formally verified programming language built for AI-written code, while simultaneously crippling released Claude models' AI-research capability — extending \"pace the frontier\" from training speed to released-model capability curtailment. Google's Gemini Helium and Meta's open-weight Muse Glimmer 1.5 redefine the fast-executor and local-agent model tiers.",
+    "summary": "Anthropic will block LLM-pretraining research in its next Opus model and has already trained Fable 5.2 to slow AI-R&D capability growth — the sharpest 'pace the frontier' action yet, drawing intense regulatory-capture backlash. Same day, Anthropic open-sourced Rattle, a verified programming language built for LLM-written code, only for a practitioner to find three bugs in its formally verified parser.",
     "url": "briefings/briefing-2026-12-19.html"
   },
   {
