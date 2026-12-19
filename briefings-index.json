@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "AI Engineering Intelligence — December 19, 2026",
+    "summary": "Google launches Gemini Helium as a purpose-built parallel-subagent model ($1.50/$7.50, 40% fewer tokens than Hydrogen); Anthropic ships Rattle, a formally-verified language for the LLM-writes-most-code era, but a practitioner finds three parser bugs that expose the specification-vs-intent gap; and Anthropic blocks LLM pretraining research on its next Opus, operationalizing \"pace the frontier\" as a released-model capability restriction.",
+    "url": "briefings/briefing-2026-12-19.html"
+  },
+  {
     "date": "2026-12-18",
     "title": "AI Engineering Intelligence — December 18, 2026",
     "summary": "Mistral 5 Nano & Flash (\"NemoChonks\") ship as the most deployable open-weight release this quarter — Nano runs frontier-class inference on a single consumer GPU — while Anthropic's \"Claude Conjectures\" demonstrates thousands of self-organizing agents producing real candidate biology discoveries, and a practitioner backlash against unattributed AI output and Opus 5.5 safeguard over-triggering signals new social-architecture and reliability costs for agentic workflows.",
