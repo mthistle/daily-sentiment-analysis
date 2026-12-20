@@ -1,8 +1,8 @@
 [
   {
     "date": "2026-12-20",
-    "title": "AI Engineering Intelligence — December 20, 2026",
-    "summary": "OpenAI openly publishes a Lean-formalized proof of the BSD rank conjecture (Millennium-problem component) in direct contrast to Anthropic's obfuscated-proof release, while the developer community launches MITNC-1.0 — the first license that bans Anthropic — in retaliation for the Dec-18 AI-research safeguards. Gemini Helium matches Opus 5.5 at one-third cost and Muse Glimmer 1.5 brings 30B open weights to trillion-parameter-class agentic coding.",
+    "title": "AI Engineering Intelligence — Sunday, December 20, 2026",
+    "summary": "OpenAI openly released a Lean-formalized proof of the BSD rank conjecture (a Millennium Prize problem), contrasting with Anthropic's obfuscated-proof release; meanwhile Gemini Helium matches Opus 5.5 at one-third cost, and the Anthropic safeguards backlash produced its first license-level retaliation (MITNC-1.0) and cost-defection evidence.",
     "url": "briefings/briefing-2026-12-20.html"
   },
   {
