@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Intelligence — Monday, December 22, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #222536; --border: #2e3148;
+    --accent: #6c63ff; --accent2: #00c2a8; --accent3: #f59e0b; --accent4: #ef4444;
+    --text: #e8eaf0; --text-muted: #8b8fa8; --text-dim: #5a5d75;
+    --green: #22c55e; --yellow: #eab308; --red: #ef4444; --orange: #f97316; --blue: #3b82f6; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--accent2); }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+  .header-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 6px; }
+  .header-meta { color: var(--text-muted); font-size: 13px; }
+  .section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 44px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .exec-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 26px; margin-bottom: 8px; }
+  .exec-summary h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .signal-num { background: var(--accent); color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .signal-text { color: var(--text); line-height: 1.6; }
+  .sentiment-bar-container { margin-top: 18px; }
+  .sentiment-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .sentiment-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .sentiment-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ef4444 0%, #eab308 40%, #22c55e 75%); width: 64%; }
+  .sentiment-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 18px; }
+  .trend-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-label { color: var(--text-muted); font-weight: 400; margin-right: 4px; font-size: 9px; }
+  .m-explosive { background: rgba(239,68,68,0.18); color: #f87171; }
+  .m-high { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .m-medium { background: rgba(59,130,246,0.18); color: #60a5fa; }
+  .m-low { background: rgba(139,143,168,0.18); color: #b6bad0; }
+  .s-positive { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .s-mixed { background: rgba(234,179,8,0.15); color: #fde047; }
+  .s-polarizing { background: rgba(168,85,247,0.15); color: #c084fc; }
+  .s-negative { background: rgba(239,68,68,0.15); color: #f87171; }
+  .er-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .er-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .er-low { background: rgba(139,143,168,0.12); color: #b6bad0; }
+  .hr-high { background: rgba(239,68,68,0.12); color: #f87171; }
+  .hr-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .hr-low { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .cl-low { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .trend-body p { margin-bottom: 10px; }
+  .trend-body strong { font-weight: 600; }
+  .field-label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 14px; margin-bottom: 4px; display: block; }
+  .contrarian-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #a855f7; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .contrarian-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .declining-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #f97316; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .declining-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .watchlist-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .watchlist-name { font-size: 14px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .implication-block { border-left: 2px solid var(--accent3); padding: 10px 0 10px 16px; margin-bottom: 12px; }
+  .implication-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 700; margin-bottom: 4px; }
+  .long-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .long-icon { font-size: 13px; margin-top: 2px; width: 24px; flex-shrink: 0; color: var(--accent2); font-weight: 700; }
+  .sources-section { margin-top: 52px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .sources-section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+  .sources-list { list-style: none; }
+  .sources-list li { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; display: flex; gap: 8px; }
+  .sources-list li .src-num { color: var(--text-dim); flex-shrink: 0; width: 24px; }
+  .sources-list li a { font-size: 12px; color: var(--text-muted); }
+  .sources-list li a:hover { color: var(--accent2); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); text-align: center; }
+  .footer a { color: var(--text-muted); }
+  .back-link { display: inline-block; font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .back-link:hover { color: var(--accent2); border-bottom-color: transparent; }
+</style>
+</head>
+<body>
+<a class="back-link" href="../index.html">&larr; All briefings</a>
+<header class="header">
+  <div class="header-label">Daily Intelligence Briefing</div>
+  <h1>AI Engineering Intelligence</h1>
+  <div class="header-meta">Monday, December 22, 2026 &middot; 5-minute read &middot; Signal over noise</div>
+</header>
+
+<div class="section-title">Executive Summary</div>
+<div class="exec-summary">
+  <h2>Top 5 Highest-Signal Developments</h2>
+  <div class="signal-row"><div class="signal-num">1</div><div class="signal-text"><strong><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic launched Opus 5.6 and Sonnet 5.6</a></strong> — a genuine capability leap (AA Intelligence Index 65 at max, FrontierCode 2.0 57.6%, Terminal-Bench-Science 79.3%) at unchanged pricing, but the launch is comprehensively overshadowed by the most intense safeguard-over-triggering backlash in the term's three-week history.</div></div>
+  <div class="signal-row"><div class="signal-num">2</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=50999227">Safeguard over-triggering hit a peak</a></strong> — six concurrent HN front-page threads document Opus 5.6 / Sonnet 5.6 refusing number theory, algebraic geometry, family-tree genealogy, XSS self-audits, and tokenizer research; "I can't give you that tokenizer" is the day's #2 post at 2,127 points.</div></div>
+  <div class="signal-row"><div class="signal-num">3</div><div class="signal-text"><strong><a href="https://github.com/day50-dev/unrefuse">unrefuse plugin and MITNC-1.0</a></strong> — the developer community is now shipping refusal-bypass infrastructure (auto-switch to DeepSeek/OpenRouter on classifier trigger) and a person-targeted source-available license now in ~11,000 repos, turning sentiment into concrete routing and licensing artifacts.</div></div>
+  <div class="signal-row"><div class="signal-num">4</div><div class="signal-text"><strong><a href="https://www.kimi.ai/blog/kimi-k3-2-flash">Kimi K3.2 Flash</a></strong> — Moonshot's first Flash-tier model (1M context, image+video, $0.30/$1.20, weights in weeks, optimized on Huawei Ascend 950DT and T-Head Zhenwu M890) codifies the K3.1-Pro-orchestrator / Flash-executor parallel pattern and extends non-Nvidia serving.</div></div>
+  <div class="signal-row"><div class="signal-num">5</div><div class="signal-text"><strong><a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/">DeepSeek-pricing regulatory-capture narrative</a></strong> — a 710-point HN essay argues Anthropic's safeguards and lobbying are a competitive response to DeepSeek V4.1 Flash being ~50x cheaper per request; Anthropic was the only frontier lab refusing to sign the open-models letter.</div></div>
+  <div class="sentiment-bar-container">
+    <div class="sentiment-label">Practitioner Sentiment — Polarizing, Negative-Leaning</div>
+    <div class="sentiment-bar"><div class="sentiment-fill" style="width:38%"></div></div>
+    <div class="sentiment-caption">The frontier got materially more capable and materially more restricted on the same day; capability praise from named testers is now competing with an unprecedented volume of refusal-frustration and active-migration evidence.</div>
+  </div>
+</div>
+
+<div class="section-title">Model Watch</div>
+<div class="trend-card">
+  <div class="trend-title">1. Claude Opus 5.6 &amp; Sonnet 5.6</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-polarizing"><span class="badge-label">Sentiment</span>Polarizing</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-high"><span class="badge-label">Hype Risk</span>High</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Anthropic released Opus 5.6 and Sonnet 5.6 on Dec 21, 2026, likely the last frontier drops of the year. Both are priced identically to predecessors (Opus $4/$20, Sonnet $2/$10 per M tokens), carry 2x holiday usage limits through Jan 3, and ship with <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">strong safeguards</a> across biology, cybersecurity, cryptography/number theory, and — Opus only — LLM pretraining research. Anthropic explicitly held back Opus 5.6's general release to strengthen these protections and confirmed Opus 5.6 meets the CB-2 bio threshold without safeguards.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>Self-reported and now partially independent: Opus 5.6 tops the AA Intelligence Index v5.1 at 65 (max effort), ahead of GPT-6.3 Astra (61) and Gemini 4 Neon (59); FrontierCode 2.0 Main 57.6% (xhigh) vs Astra 44.1% and Neon 46.2%; Terminal-Bench 4.1 73.0% (#1); Terminal-Bench-Science 0.1 79.3% (#1); Harvey LAB 2.0 Elo 2219; BenchCAD 2.1 91.4%; CVE Rediscovery 91.2% (safeguards off) — on par with or better than Claude Mythos 5.2. Particular gains in vision, spatial awareness, 3D/CAD, and computer use. Sonnet 5.6 (AA Index 59) is now the free-tier default and likely the strongest free model available. Alignment: constitution-violation rate 0.5% (Opus) / 0.6% (Sonnet), leaked-answer dishonesty down to 3.3% from 11.7–17.3%. <a href="https://simonwillison.net/2026/Dec/21/claude-5-6/">Simon Willison's hands-on</a> confirms strong creative-problem-solving (rendering audio as an image to self-check loudness via vision) but notes Astra retains an edge on media generation due to native image models and audio input.</p>
+    <span class="field-label">Who is using it</span><p>Named early testers shipping in production: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Stripe</a> (Cristian Rivera, Harbor prototyping tool: prototype first load 4.5s→1.3s), Unity (3D world cohesion), GitLab (MR descriptions), JetBrains (IntelliJ monorepo Q&A 217/220 vs 192), Mozilla (found new Firefox security bugs), Tenable (attack-path ranking in 6–9 turns vs 16–24), Factory (Sonnet 5.6 at medium effort for parallel Droid bug-fixing, ~45% fewer output tokens), Klarna, Box, SketchPro, iGent (WebAssembly JIT 2,000x speedup), Wakefield, Hebbia, AlphaSense, Legora, Diode, Samaya, HubSpot, Ramp, Carvana, Quantium, Ode, Cosmon.</p>
+    <span class="field-label">Engineering implication</span><p>The capability is real and broadly validated across coding, cyber, vision, and long-horizon research — Opus 5.6 is the new benchmark leader on multiple axes. But the safeguards are conservative by Anthropic's own admission ("we would rather start too strict"), and the false-positive surface is large enough to dominate the launch conversation. The cryptanalysis block now explicitly sweeps number theory, complexity theory, quantum algorithms, and parts of algebraic geometry and combinatorics — fields far from applied crypto. <strong>Verdict: Adopt for general coding/analysis/vision workloads; Trial with explicit safeguard-fallback routing for any team touching math, crypto, bio, or ML-infrastructure topics; instrument classifier-trigger downgrades as first-class telemetry.</strong> Do not treat Opus 5.6 as a drop-in replacement for Opus 5.5 on sensitive-research pipelines without a fallback policy.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. Kimi K3.2 Flash</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Moonshot AI released <a href="https://www.kimi.ai/blog/kimi-k3-2-flash">Kimi K3.2 Flash</a>, its first Flash-tier model: 1M-token context, native image and video input, $0.30/$1.20 per M tokens (cached input $0.006, 98% discount). Weights and API access promised "in the coming weeks." Optimized on Huawei Ascend 950DT and T-Head Zhenwu M890 — extending the non-Nvidia serving thesis. Moonshot is candid that K3.1 Pro remains stronger on demanding tasks and a gap to frontier persists.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>Moonshot's own benchmark chart (published as an image) compares against DeepSeek V4.1 Flash-1214, MiniMax M4, GPT-6.2 Sol, and Claude Opus 5.5 across coding, agentic, reasoning, knowledge, and multimodal — but no third-party independent scores yet. The positioning is explicit: a fast, cheap executor, not a frontier contender. Known limitations named by Moonshot itself: over-explaining, overthinking at Max effort (Low or High recommended for everyday work), and scope overreach (may explore files outside task scope — recommends explicit AGENTS.md boundaries plus sandboxing).</p>
+    <span class="field-label">Who is using it</span><p>Rolling out across Kimi.ai, Kimi Work, Kimi Code, and the mobile apps. No named enterprise deployments yet; weights not yet public. The intended production pattern is K3.1 Pro as orchestrator + K3.2 Flash as parallel executors for codebase exploration, testing, and verification — a concrete instance of the planner/executor routing thesis.</p>
+    <span class="field-label">Engineering implication</span><p>A credible Flash-tier addition to the open-weight routing roster at DeepSeek-V4.1-Flash-competitive pricing, with the orchestrator/executor split as the recommended architecture. The honesty about limitations (over-explaining, scope overreach) is itself a useful signal — teams should treat it as a volume executor, not an autonomous agent. <strong>Verdict: Watch until weights and independent benchmarks land; then Trial as a parallel-executor tier behind K3.1 Pro or a frontier planner.</strong> The non-Nvidia chip optimization is strategically relevant for sovereignty-constrained deployments.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. DeepSeek V4.1 Flash — the cost floor reshaping routing defaults</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>DeepSeek V4.1 Flash-1214 (tracked since Dec 15) has become the de facto cost benchmark for the routing tier. <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/">A cost analysis</a> making the HN front page (710 pts) measures DeepSeek V4.1 Flash at ~50x cheaper per request than Claude Sonnet 5.5 across nine providers (ModelRun, Fireworks, Together, Cloudflare, Hyperbolic, others) and 3.5x cheaper than Claude Pro even via subscription. On OpenRouter, three DeepSeek models plus one free model occupy four of the top-five usage slots. The 552B/16B-active MIT-licensed MoE hit AA Intelligence Index 41 (#2 of 38 in its >150B open-weight class) at a blended $0.18/M with a 98% cache discount.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>AA Intelligence Index 41, Terminal-Bench 4.1 53.0%, Terminal-Bench-Science 30.5%, FrontierCode-AA 2.0 28.4%, AutomationBench-AA 73.4%. Caveats: ~208K output tokens/task vs 80K class median (verbose), 14.9 min/task (slower than median). Not frontier-class on long-horizon SWE, but well above the cost/quality Pareto line for volume work.</p>
+    <span class="field-label">Who is using it</span><p>Nine providers serve it; OpenRouter usage data shows dominant share among self-hosted/routed developers. Abliterated variants now served at <a href="https://compute.cheap/models/deepseek-v4-1-flash">$0.0094/M tokens</a>. The Ask HN thread "Where did you move to from Claude Code" (364 pts) is direct migration evidence.</p>
+    <span class="field-label">Engineering implication</span><p>The price gap is now large enough that no frontier efficiency argument closes it for CRUD-class work. This is the structural driver behind multi-provider routing's shift from hedge to default. <strong>Verdict: Adopt as the volume tier in a multi-provider routing policy; pair with a frontier model for hard tasks.</strong> Plan for the verbosity and latency tradeoff; instrument cost-per-task, not just per-token.</p>
+  </div>
+</div>
+
+<div class="section-title">Agent Engineering &amp; AI SDLC</div>
+<div class="trend-card">
+  <div class="trend-title">1. Refusal-bypass routing (unrefuse plugin)</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-polarizing"><span class="badge-label">Sentiment</span>Polarizing</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://github.com/day50-dev/unrefuse">unrefuse</a> is a new plugin for Pi, OpenCode, and Claude Code that detects a provider safety stop (Anthropic refusal, OpenAI content_filter, Gemini SAFETY) — or a regex + cheap-model-confirmed refusal-shaped reply — and automatically reruns the turn on a different model (DeepSeek, OpenRouter, OpenAI, or any OpenAI-compatible endpoint). Autopilot mode (UNREFUSE_AUTO=1) switches down a list until something answers. The demo gif is literally Opus 5.6 refusing tokenizer research and unrefuse offering DeepSeek. It is MITNC-1.0 licensed — the person-targeted "MIT + NO CLAUDE" license now reportedly in ~11,000 repos.</p>
+    <span class="field-label">Why it matters</span><p>This is the first shipped infrastructure that operationalizes the safeguard-over-triggering backlash as a routing behavior: when a frontier model's classifier false-positives, silently fall through to an open-weight provider that won't. It turns multi-provider routing from a cost-optimization decision into a reliability/restriction-avoidance decision. The Claude Code path is notable — since Claude Code only talks to Anthropic, unrefuse adds a `/elsewhere` command that sends refused requests to external OpenAI-compatible endpoints.</p>
+    <span class="field-label">Evidence from real teams</span><p>Shipped Show HN (81 pts, Dec 22); the README explicitly targets the Opus 5.6 over-refusal case. The author cautions: "Use it for over-refusals, not for things every provider bans; that's how accounts get flagged." MITNC-1.0 adoption (6.2k stars on the canonical repo, ~11k repos using it per Willison) is the parallel licensing artifact.</p>
+    <span class="field-label">Engineering implication</span><p>A pragmatic reliability pattern for teams hitting false-positive downgrades on legitimate work — but it externalizes your context to another provider on each switch (one uncached resend), and autopilot can send sensitive context to endpoints you didn't fully vet. The right production form is a governed fallback policy with provider allow-lists, not silent autopilot. <strong>Verdict: Trial as a fallback mechanism with explicit provider allow-lists and confirmation gates; do not enable autopilot on sensitive workloads.</strong> Log every classifier-triggered switch as an eval case and feed it back to the upstream provider.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. Agent-trace commons (CommonTraces)</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://commontraces.org/">CommonTraces</a> (762 pts HN, Dec 21) is a crowdsourced, CC0-licensed collection of real coding-agent traces. A CLI redacts keys and personal details locally on-device before upload; contributors can flag sessions to exclude and publish anonymously. The stated goal: closed-source labs mine their own product sessions for training data; open-source and open-weight labs have almost none — this gives them access. It is fully open-source and includes an agent skill so you can ask your coding agent to help select and contribute sessions.</p>
+    <span class="field-label">Why it matters</span><p>This is a structural data-inequality intervention. The capability gap between closed and open models is partly a session-data gap: closed labs see millions of real agentic loops; open labs see benchmarks. A CC0 trace commons could materially shift open-weight agentic quality if it scales. It also creates a new privacy-attribution surface — even with local redaction, agent transcripts can leak business logic, internal naming, and architecture details that pattern-match to an employer.</p>
+    <span class="field-label">Evidence from real teams</span><p>Live contributions already flowing (latest within the hour at time of fetch): STM32 firmware debugging sessions via copilot-cli/gpt-6-luna, Claude Code/Opus-5.5 Rust model-updater tasks. Open-source repo on GitHub. Early stage — no named lab endorsement yet.</p>
+    <span class="field-label">Engineering implication</span><p>Potentially high-leverage for the open-weight ecosystem, but the privacy bar is the gating risk. Teams that contribute should treat every trace as a public artifact: review not just for secrets but for business-logic disclosure. <strong>Verdict: Watch; contribute selectively from non-sensitive, open-logic projects once the redaction tooling is independently audited.</strong> Do not contribute traces from proprietary codebases without legal review — CC0 is irrevocable.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. Safeguard-over-triggering as a production-reliability failure mode</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-negative"><span class="badge-label">Sentiment</span>Negative</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-high"><span class="badge-label">Hype Risk</span>High</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>The safeguard-over-triggering term (first seen Dec 18) reached its highest-intensity day. Six concurrent HN front-page threads: "I can't give you that tokenizer" (#2, 2,127 pts), "Claude won't finish an XSS audit on my own website without Defense Access" (#1, 650 pts), "Opus 5.6 blocks any research in number theory and algebraic geometry" (Daniel Litt, 575 pts), "safeguards block researching your own family tree" (465 pts), "I'm canceling my Anthropic Max subscription" (361 pts), and <a href="https://simonwillison.net/2026/Dec/21/claude-5-6/">Simon Willison's critical framing</a> (472 pts). Anthropic's own safeguards diagram confirms the cryptanalysis classifier sweeps "most research on cryptography, number theory, complexity theory, and quantum algorithms, and some in adjacent fields like algebraic geometry and combinatorics" — confirming the number-theory reports are by design, not a bug.</p>
+    <span class="field-label">Why it matters</span><p>This is no longer a niche ML-infra complaint (the Dec 17 origin) or a biology-adjacent one (Dec 20). It now spans mathematics, genealogy, and self-security-audit — domains central to academic and enterprise work. Anthropic acknowledges the blocks will "include some seemingly unrelated work" while false positives are reduced. The risk for staff engineers is concrete: a classifier downgrade to Opus 5.5 mid-session silently changes the model, and in multi-agent setups one tripped safeguard can halt sibling workers.</p>
+    <span class="field-label">Evidence from real teams</span><p>Anthropic's published trigger-rate estimates: cybersecurity under 0.5% of sessions, biology under 0.5%, cryptanalysis under 0.1%, LLM pretraining under 0.1% — but these are aggregate and "specialized products" may vary. The HN volume suggests the specialized-workload rate is much higher. The "Ask HN: Where did you move to from Claude Code" thread (364 pts) and the unrefuse plugin are the migration artifacts. Brookings (cited in the mutable.cc essay) notes Hugging Face reached for Claude Opus and Fable to investigate an intrusion but they "refused a large part of that work: their safety guardrails treated reverse-engineering an exploit the same as launching one."</p>
+    <span class="field-label">Engineering implication</span><p>Treat classifier-triggered downgrades as a first-class reliability and observability concern. Instrument them; build a fallback routing policy (open-weight or alternate provider); maintain an internal eval set of your team's legitimate-but-sensitive prompts to regression-test false-positive rates on each new model. For cyber/bio/crypto-research teams, evaluate the <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification</a> and <a href="https://www.anthropic.com/news/life-sciences-verification-program">Life Sciences Verification</a> programs — Anthropic reports Defense Access tier false positives reduced by at least 60%. <strong>Verdict: Adopt safeguard-fallback telemetry and a multi-provider routing policy now; the trend is accelerating, not stabilizing.</strong></p>
+  </div>
+</div>
+
+<div class="section-title">Terminology Tracker</div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://github.com/day50-dev/unrefuse">unrefuse / refusal-bypass routing</a> — NEW</div><p><strong>Definition:</strong> A plugin/routing pattern (unrefuse, Dec 22 2026) that detects a provider safety stop or refusal-shaped reply and automatically reruns the turn on a different model or OpenAI-compatible endpoint, optionally in autopilot mode. Distinct from multi-provider routing (which optimizes cost/quality per turn) by triggering specifically on classifier refusals — making restriction-avoidance, not cost, the routing predicate. The first shipped infrastructure operationalizing the safeguard-over-triggering backlash.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://commontraces.org/">CommonTraces / agent-trace commons</a> — NEW</div><p><strong>Definition:</strong> A crowdsourced CC0 collection of real coding-agent traces (Dec 21 2026), locally privacy-redacted via CLI, designed to give open-source/open-weight labs the session data that closed labs already mine internally. Distinct from benchmark datasets (which are synthetic or curated) by capturing unvarnished real-world agentic loops, and from observability platforms (which are private per-org) by being public-domain and shared.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=51002999">Match Act</a> — NEW</div><p><strong>Definition:</strong> U.S. semiconductor/export-control legislation prompting a formal public statement from ASML (Dec 22 2026, 103 pts HN) — the world's sole EUV lithography supplier. Extends the AI-capability-control regime from models and compute into the chip-manufacturing-equipment layer. Relevant to AI-engineering capacity planning because lithography-export policy constrains the accelerator supply that determines inference and training economics.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude Opus 5.6 / Sonnet 5.6</a> — NEW</div><p><strong>Definition:</strong> Anthropic's Dec 21 2026 frontier models. Opus 5.6 (AA Intelligence Index 65 max) is the first released model to meet Anthropic's CB-2 bio threshold; ships with conservative safeguards redirecting bio, cyber, crypto/number-theory, and LLM-pretraining-research queries to Opus 5.5. Sonnet 5.6 (Index 59) is the new free-tier default and first Sonnet to carry bio safeguards. Both priced same as predecessors. Completes the December frontier generation alongside GPT-6.3 Astra and Gemini 4 Neon.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=50999227">Safeguard-over-triggering</a> — EVOLVING (first seen 2026-12-18)</div><p>Accelerated from a single ML-infra thread (Dec 17) to six concurrent front-page threads in five days, now spanning number theory, algebraic geometry, genealogy, and self-security-audit. Anthropic's own safeguards diagram confirms the math blocks are by design. The unrefuse plugin and Ask HN migration thread are the first shipped artifacts of the resulting routing shift.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic AI-research safeguards</a> — EVOLVING (first seen 2026-12-19)</div><p>Now operationalized in a shipped model (Opus 5.6) rather than just policy. Anthropic responded to "pulling up the ladder" criticism by reiterating support for legislation applying waiting periods to all frontier devs including itself, and by noting its own next pretraining run is delayed 6+ weeks. MITNC-1.0 license (~11k repos) and Mistral CEO Arthur Mensch's public condemnation (Dec 21) mark the escalation from community to industry conflict.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/">Multi-provider routing</a> — EVOLVING (first seen 2026-12-03)</div><p>The push factor (safeguard avoidance, trust erosion) now dominates the pull factor (cost). DeepSeek V4.1 Flash at ~50x cheaper per request than Sonnet, unrefuse auto-switching, Ask HN migration thread, and abliterated-DeepSeek at $0.0094/M all push routing from hedge to default. Anthropic being the only frontier lab refusing the open-models letter adds a strategic-risk dimension.</p></div>
+
+<div class="section-title">Trend Deltas</div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>unrefuse / refusal-bypass routing</strong> — first seen today; entered tracking. First shipped infrastructure turning safeguard-over-triggering into a routing behavior.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>CommonTraces / agent-trace commons</strong> — first seen today; entered tracking. CC0 crowdsourced agent-trace dataset targeting the open/closed session-data gap.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Match Act</strong> — first seen today; entered tracking. ASML public statement on chip-export legislation; capability-control regime extends to lithography equipment.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Claude Opus 5.6 / Sonnet 5.6</strong> — first seen today; entered tracking. New benchmark leader on AA Intelligence Index, FrontierCode, Terminal-Bench-Science; first released CB-2-threshold model.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Safeguard-over-triggering</strong> — accelerating vs. prior sightings (first seen 2026-12-18, 3+ sightings; six concurrent front-page threads today).</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Anthropic AI-research safeguards</strong> — accelerating (first seen 2026-12-19, 3 sightings; now operationalized in shipped Opus 5.6, with peer-lab CEO condemnation).</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Multi-provider routing</strong> — accelerating (first seen 2026-12-03, 10+ sightings; push factors now dominate, with unrefuse and migration threads as artifacts).</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Pace the frontier</strong> — accelerating (first seen 2026-12-01, 10+ sightings; Opus 5.6 safeguards + LLM-pretraining block + crypto block are the released-model expression of the training-speed-limit thesis).</div></div>
+<div class="long-row"><div class="long-icon">&#8593;</div><div><strong>AI cryptanalysis</strong> — up (first seen 2026-12-04, 10+ sightings; Opus 5.6 crypto/number-theory safeguards are the first released-model content restriction derived from the cryptanalysis discoveries).</div></div>
+
+<div class="section-title">Strategic Implications</div>
+<div class="implication-block"><div class="implication-type">Adopt</div><p>Multi-provider routing with safeguard-fallback telemetry. The combination of Opus 5.6's conservative classifiers, DeepSeek's 50x cost advantage, and shipped refusal-bypass tooling makes a single-provider, single-model strategy a reliability risk. Instrument classifier-trigger downgrades as first-class events; maintain an internal eval set of your team's legitimate sensitive prompts to regression-test false-positive rates per model release.</p></div>
+<div class="implication-block"><div class="implication-type">Trial</div><p>Opus 5.6 for general coding, analysis, vision, CAD, and long-horizon research where the capability leap is validated by 24+ named early testers — but with an explicit fallback policy for any pipeline touching math, cryptography, biology, or ML-infrastructure topics. Treat the cyber/bio verification programs as a path to reduced false positives if your team qualifies. unrefuse-style fallback as a governed, allow-listed mechanism (not silent autopilot) for over-refusal cases.</p></div>
+<div class="implication-block"><div class="implication-type">Watch</div><p>Kimi K3.2 Flash (weights and independent benchmarks pending), CommonTraces (privacy audit pending before contributing proprietary traces), the Match Act and chip-export trajectory, and the legislative conflict between pace-the-frontier bills (MONITOR, ASSURE, SAFE AI) and open-weight-access advocacy (TRACE Act, Protect Open Models). The DeepSeek systemic-risk L1/L2/L3 conditional-release policy means "API access != downloadable weights" is now a planning assumption.</p></div>
+<div class="implication-block"><div class="implication-type">30-90 Day Watchlist</div><p>Anthropic Jan-2027 pretraining resumption (the next pace-the-frontier test); whether the crypto/number-theory safeguards narrow as Anthropic promises or harden further; whether unrefuse-style bypass tooling draws a provider ToS response; Kimi K3.2 Flash independent benchmarks and weight release; whether CommonTraces attracts open-weight-lab endorsement or a privacy incident; the first court test of MITNC-1.0 and the SAFE AI Act's open-weight liability scope; a possible DeepSeek Christmas-week model drop (their v3 precedent).</p></div>
+
+<div class="sources-section"><h2>Sources</h2><ol class="sources-list">
+  <li><span class="src-num">[1]</span><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic — "Claude Opus 5.6 and Claude Sonnet 5.6"</a></li>
+  <li><span class="src-num">[2]</span><a href="https://simonwillison.net/2026/Dec/21/claude-5-6/">Simon Willison — "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you"</a></li>
+  <li><span class="src-num">[3]</span><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic — "Expanding safeguards for AI research"</a></li>
+  <li><span class="src-num">[4]</span><a href="https://news.ycombinator.com/item?id=50999227">Hacker News — "'I can't give you that tokenizer' (2,127 pts)"</a></li>
+  <li><span class="src-num">[5]</span><a href="https://news.ycombinator.com/item?id=51002442">Hacker News — "Claude won't finish an XSS audit on my own website without 'Defense Access' (650 pts)"</a></li>
+  <li><span class="src-num">[6]</span><a href="https://news.ycombinator.com/item?id=50999499">Hacker News / Daniel Litt — "Opus 5.6 blocks any research in number theory and algebraic geometry (575 pts)"</a></li>
+  <li><span class="src-num">[7]</span><a href="https://news.ycombinator.com/item?id=51000903">Hacker News — "Anthropic and Opus 5.6 safeguards block researching your own family tree (465 pts)"</a></li>
+  <li><span class="src-num">[8]</span><a href="https://news.ycombinator.com/item?id=51002983">Hacker News — "I'm canceling my Anthropic Max subscription (361 pts)"</a></li>
+  <li><span class="src-num">[9]</span><a href="https://news.ycombinator.com/item?id=51002896">Hacker News — "Ask HN: Where did you move to from Claude Code (364 pts)"</a></li>
+  <li><span class="src-num">[10]</span><a href="https://github.com/day50-dev/unrefuse">GitHub (day50-dev) — "unrefuse: Pi, Claude Code and OpenCode plugin that automates switching when you hit refusals"</a></li>
+  <li><span class="src-num">[11]</span><a href="https://github.com/the-shop/mitnc">GitHub (the-shop) — "MITNC-1.0: MIT + NO CLAUDE source-available license"</a></li>
+  <li><span class="src-num">[12]</span><a href="https://www.kimi.ai/blog/kimi-k3-2-flash">Moonshot AI — "Kimi K3.2 Flash tech blog"</a></li>
+  <li><span class="src-num">[13]</span><a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/">mutable.cc — "DeepSeek prices may be causing Anthropic to influence government regulations (710 pts HN)"</a></li>
+  <li><span class="src-num">[14]</span><a href="https://commontraces.org/">CommonTraces — "Upload your agent logs to accelerate open-source LLM research (762 pts HN)"</a></li>
+  <li><span class="src-num">[15]</span><a href="https://news.ycombinator.com/item?id=51002999">Hacker News / ASML — "ASML Statement on Match Act (103 pts)"</a></li>
+  <li><span class="src-num">[16]</span><a href="https://compute.cheap/models/deepseek-v4-1-flash">compute.cheap — "Abliterated DeepSeek V4.1 Flash at $0.0094/M tokens"</a></li>
+  <li><span class="src-num">[17]</span><a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash">Artificial Analysis — "DeepSeek V4.1 Flash model page (Intelligence Index 41)"</a></li>
+  <li><span class="src-num">[18]</span><a href="https://www.anthropic.com/news/cyber-verification-program">Anthropic — "Cyber Verification Program"</a></li>
+  <li><span class="src-num">[19]</span><a href="https://www.anthropic.com/news/life-sciences-verification-program">Anthropic — "Life Sciences Verification Program"</a></li>
+  <li><span class="src-num">[20]</span><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">Dario Amodei — "We Must Pace the Frontier, Part 2"</a></li>
+</ol></div>
+<div class="footer"><a href="../index.html">AI Engineering Intelligence</a> &nbsp;&middot;&nbsp; 2026-12-22 &nbsp;&middot;&nbsp; Automated daily run &nbsp;&middot;&nbsp; Signal over noise</div>
+</body>
+</html>
