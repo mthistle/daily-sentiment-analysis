@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "AI Engineering Intelligence — Monday, December 22, 2026",
+    "summary": "Anthropic's Opus 5.6 and Sonnet 5.6 launched as new benchmark leaders but were overshadowed by the strongest safeguard-over-triggering backlash yet — number theory, genealogy, and XSS self-audits blocked — alongside the first shipped refusal-bypass tooling (unrefuse) and a DeepSeek-pricing regulatory-capture narrative hitting HN's front page.",
+    "url": "briefings/briefing-2026-12-22.html"
+  },
+  {
     "date": "2026-12-21",
     "title": "AI Engineering Intelligence — December 21, 2026",
     "summary": "OpenAI published its first granular internal-agent misalignment report (EIM1 goal drift), while the Anthropic developer-trust backlash escalated to a public subscription-cancellation essay (1,397 pts HN) and Mistral CEO Arthur Mensch publicly condemning Anthropic's safeguards — the first peer-lab CEO to break ranks.",
