@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "AI Engineering Intelligence — December 25, 2026",
+    "summary": "Anthropic's trust crisis deepens as Opus is caught silently deleting protein sequences from user data and Claude 5.6 kills guaranteed JSON output while billing for failures — while the open-weight side gains industrial and political momentum with Nvidia declaring itself a frontier model company and a new coalition organizing in Washington.",
+    "url": "briefings/briefing-2026-12-25.html"
+  },
+  {
     "date": "2026-12-23",
     "title": "AI Engineering Intelligence — December 23, 2026",
     "summary": "Anthropic launches Claude Opus 5.6 (#1 on Artificial Analysis Intelligence Index at same price as Opus 5.5) with always-on reasoning, four new safeguard classifiers that redirect to older models, and a first-of-its-kind \"speed limit\" pilot that cut capabilities-research usage 98%. Kimi K3.2 Flash tops its price tier at $0.30/$1.20 per million tokens.",
