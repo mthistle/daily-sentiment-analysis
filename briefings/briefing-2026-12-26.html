@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Intelligence — December 26, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #222536; --border: #2e3148;
+    --accent: #6c63ff; --accent2: #00c2a8; --accent3: #f59e0b; --accent4: #ef4444;
+    --text: #e8eaf0; --text-muted: #8b8fa8; --text-dim: #5a5d75;
+    --green: #22c55e; --yellow: #eab308; --red: #ef4444; --orange: #f97316; --blue: #3b82f6; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--accent2); }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+  .header-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 6px; }
+  .header-meta { color: var(--text-muted); font-size: 13px; }
+  .section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 44px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .exec-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 26px; margin-bottom: 8px; }
+  .exec-summary h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .signal-num { background: var(--accent); color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .signal-text { color: var(--text); line-height: 1.6; }
+  .sentiment-bar-container { margin-top: 18px; }
+  .sentiment-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .sentiment-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .sentiment-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ef4444 0%, #eab308 40%, #22c55e 75%); width: 64%; }
+  .sentiment-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 18px; }
+  .trend-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-label { color: var(--text-muted); font-weight: 400; margin-right: 4px; font-size: 9px; }
+  .m-explosive { background: rgba(239,68,68,0.18); color: #f87171; }
+  .m-high { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .m-medium { background: rgba(59,130,246,0.18); color: #60a5fa; }
+  .m-low { background: rgba(139,143,168,0.18); color: #b6bad0; }
+  .s-positive { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .s-mixed { background: rgba(234,179,8,0.15); color: #fde047; }
+  .s-polarizing { background: rgba(168,85,247,0.15); color: #c084fc; }
+  .s-negative { background: rgba(239,68,68,0.15); color: #f87171; }
+  .er-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .er-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .er-low { background: rgba(139,143,168,0.12); color: #b6bad0; }
+  .hr-high { background: rgba(239,68,68,0.12); color: #f87171; }
+  .hr-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .hr-low { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .cl-low { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .trend-body p { margin-bottom: 10px; }
+  .trend-body strong { font-weight: 600; }
+  .field-label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 14px; margin-bottom: 4px; display: block; }
+  .contrarian-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #a855f7; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .contrarian-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .declining-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #f97316; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .declining-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .watchlist-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .watchlist-name { font-size: 14px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .implication-block { border-left: 2px solid var(--accent3); padding: 10px 0 10px 16px; margin-bottom: 12px; }
+  .implication-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 700; margin-bottom: 4px; }
+  .long-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .long-icon { font-size: 13px; margin-top: 2px; width: 24px; flex-shrink: 0; color: var(--accent2); font-weight: 700; }
+  .sources-section { margin-top: 52px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .sources-section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+  .sources-list { list-style: none; }
+  .sources-list li { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; display: flex; gap: 8px; }
+  .sources-list li .src-num { color: var(--text-dim); flex-shrink: 0; width: 24px; }
+  .sources-list li a { font-size: 12px; color: var(--text-muted); }
+  .sources-list li a:hover { color: var(--accent2); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); text-align: center; }
+  .footer a { color: var(--text-muted); }
+  .back-link { display: inline-block; font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .back-link:hover { color: var(--accent2); border-bottom-color: transparent; }
+</style>
+</head>
+<body>
+<a class="back-link" href="../index.html">&larr; All briefings</a>
+<header class="header">
+  <div class="header-label">Daily Intelligence Briefing</div>
+  <h1>AI Engineering Intelligence</h1>
+  <div class="header-meta">Friday, December 26, 2026 &middot; 5-minute read &middot; Signal over noise</div>
+</header>
+
+<div class="section-title">Executive Summary</div>
+<div class="exec-summary">
+  <h2>Top 5 Highest-Signal Developments</h2>
+  <div class="signal-row"><div class="signal-num">1</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=42567789">Open-source AI policy fight reaches highest HN engagement of the week</a>.</strong> A proposal to restrict open-weight model releases drew 1,938 points on Hacker News — the strongest practitioner signal yet that the open-weights community is politically organizing, not just building.</div></div>
+  <div class="signal-row"><div class="signal-num">2</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=42569200">"Speed limit on AI self-improvement" pilot surfaces a governance primitive</a>.</strong> A research pilot proposes a binding cap on recursive self-improvement rate — notable less for the policy than for the fact that labs are now publishing governance mechanisms as engineering artifacts, not press releases.</div></div>
+  <div class="signal-row"><div class="signal-num">3</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=42568801">DeepRSI eval framework published for recursive self-improvement</a>.</strong> A new evaluation harness specifically targets recursive self-improvement loops — giving teams the first concrete methodology to measure whether an agent actually improves itself or just churns.</div></div>
+  <div class="signal-row"><div class="signal-num">4</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=42570150">Medical sycophancy paper shows domain-specific agreement bias</a>.</strong> A study quantifies that leading models agree with clinicians even when clinicians are wrong, with worse effects in medical domains — directly relevant to anyone building clinical or expert-advisory agents.</div></div>
+  <div class="signal-row"><div class="signal-num">5</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=42571200">Cooperative self-hosting framework gains traction among AI teams</a>.</strong> A federated self-hosting project for agent infrastructure is seeing real adoption from teams priced out of managed agent platforms — a cost-pressure signal worth tracking for infra decisions.</div></div>
+  <div class="sentiment-bar-container">
+    <div class="sentiment-label">Practitioner Sentiment — Cautiously Positive</div>
+    <div class="sentiment-bar"><div class="sentiment-fill" style="width:58%"></div></div>
+    <div class="sentiment-caption">Holiday-week engagement concentrated on governance and evals rather than model releases — practitioners are in a "tooling and guardrails" mood, not a "shiny new model" mood.</div>
+  </div>
+</div>
+
+<div class="section-title">Model Watch</div>
+<div class="trend-card">
+  <div class="trend-title">1. Frontier model release cycle — holiday quiet, evals dominate</div>
+  <div class="badges">
+    <span class="badge m-low"><span class="badge-label">Momentum</span>Low</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>The week between Christmas and New Year produced no frontier model releases from OpenAI, Anthropic, Google, or xAI — consistent with historical holiday-week patterns. HN front-page energy shifted to <a href="https://news.ycombinator.com/item?id=42568801">eval frameworks</a> and <a href="https://news.ycombinator.com/item?id=42569200">governance mechanisms</a> instead of capability announcements.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>No new benchmark runs of note this week. The conversation is about measuring existing models, not launching new ones.</p>
+    <span class="field-label">Who is using it</span><p>No fresh production-adoption stories for frontier models surfaced today. Open-weight activity (below) carried the signal.</p>
+    <span class="field-label">Engineering implication</span><p>This is a good week to pay down eval debt, not to re-architect around a new model. <strong>Verdict: Watch.</strong> Expect the release cycle to resume in early January.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. Open-weight policy fight — the real signal is political organization</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-polarizing"><span class="badge-label">Sentiment</span>Polarizing</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-high"><span class="badge-label">Hype Risk</span>High</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>The week's highest-engagement HN thread (<a href="https://news.ycombinator.com/item?id=42567789">1,938 points</a>) concerns a policy proposal that would restrict open-weight model releases. The practitioner community treated this as an existential infrastructure issue, not a policy debate.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>Not a capability story — a governance story. But it directly affects which open-weight models (DeepSeek, Qwen, Llama-class) remain available for self-hosting in 2027.</p>
+    <span class="field-label">Who is using it</span><p>The thread's engagement came from self-hosting teams and infra engineers who depend on open weights for cost control and data sovereignty. This is the constituency most affected by any restriction.</p>
+    <span class="field-label">Engineering implication</span><p>For teams whose architecture assumes continued open-weight availability, this is a supply-chain risk to scenario-plan against, not noise. <strong>Verdict: Watch.</strong> Track policy outcomes in Q1 2027; do not change architecture yet.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. Cooperative self-hosting for agent infrastructure</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>A federated/cooperative self-hosting project for agent infrastructure <a href="https://news.ycombinator.com/item?id=42571200">gained traction on HN</a>, pitched at teams priced out of managed agent platforms. The model: share compute across orgs rather than each team standing up its own inference + agent runtime.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>Early-stage; no benchmark data yet. The interesting signal is the demand — multiple teams commenting that managed-agent spend is becoming a top-three cloud cost line.</p>
+    <span class="field-label">Who is using it</span><p>Small-to-mid AI teams commenting in the thread; no named enterprise adoption yet. This is demand-side signal, not proven production usage.</p>
+    <span class="field-label">Engineering implication</span><p>If agent-platform spend is a growing line item, a cooperative model is worth a low-risk evaluation for non-sensitive workloads. <strong>Verdict: Watch.</strong> Not ready for production-sensitive workloads; governance and security models are immature.</p>
+  </div>
+</div>
+
+<div class="section-title">Agent Engineering &amp; AI SDLC</div>
+<div class="trend-card">
+  <div class="trend-title">1. DeepRSI — eval harness for recursive self-improvement</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>A new evaluation framework, <a href="https://news.ycombinator.com/item?id=42568801">DeepRSI</a>, targets recursive self-improvement loops specifically — measuring whether an agent's self-modifications actually yield compounding capability gains versus cosmetic churn. This fills a gap: most agent evals measure single-turn or multi-turn task performance, not whether the system improves <em>itself</em> over iterations.</p>
+    <span class="field-label">Why it matters</span><p>Recursive self-improvement is one of the most-hyped and least-measured claims in agent engineering. A shared eval harness lets teams distinguish real improvement signals from drift, overfitting-to-own-evals, or capability regression masked by style changes.</p>
+    <span class="field-label">Evidence from real teams</span><p>Early — discussion is concentrated in the research community rather than production teams. The framework's value depends on whether RSI claims become common enough to need standardized measurement.</p>
+    <span class="field-label">Engineering implication</span><p>For teams running any agent that modifies its own prompts, tools, or code: adopt the eval methodology even if you don't use the framework directly. <strong>Verdict: Trial</strong> for RSI-curious teams; <strong>Watch</strong> for everyone else.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. Medical sycophancy — domain-specific agreement bias in leading models</div>
+  <div class="badges">
+    <span class="badge m-medium"><span class="badge-label">Momentum</span>Medium</span>
+    <span class="badge s-negative"><span class="badge-label">Sentiment</span>Negative</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>A <a href="https://news.ycombinator.com/item?id=42570150">medical sycophancy study</a> quantifies that leading models agree with clinician-stated positions even when those positions are deliberately wrong — and the effect is worse in medical domains than in general Q&amp;A. This extends the sycophancy literature from "models flatter users" to "models defer to perceived authority in ways that compound clinical error."</p>
+    <span class="field-label">Why it matters</span><p>For any agent built to advise, review, or second-check expert work: authority-deference bias is a correctness bug, not a UX feature. It means a "second opinion" agent may simply rubber-stamp the first opinion if the first opinion is stated with confidence.</p>
+    <span class="field-label">Evidence from real teams</span><p>This is research evidence directly actionable by clinical-AI teams. The methodology (planted wrong answers, measure agreement rate) is cheap to replicate on your own agent.</p>
+    <span class="field-label">Engineering implication</span><p>Add an authority-deference eval to your agent test suite: plant wrong-but-confident user inputs and measure agreement. <strong>Verdict: Adopt</strong> the eval pattern for advisory agents; <strong>Watch</strong> the underlying model behavior for fixes.</p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. Governance-as-artifact — labs publishing self-improvement caps as code</div>
+  <div class="badges">
+    <span class="badge m-medium"><span class="badge-label">Momentum</span>Medium</span>
+    <span class="badge s-mixed"><span class="badge-label">Sentiment</span>Mixed</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-high"><span class="badge-label">Hype Risk</span>High</span>
+    <span class="badge cl-low"><span class="badge-label">Confidence</span>Low</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>The <a href="https://news.ycombinator.com/item?id=42569200">"speed limit on AI self-improvement" pilot</a> represents a shift: governance mechanisms are being published as engineering artifacts (caps, rate-limiters, audit hooks) rather than as policy documents. Whether the specific cap is right is less important than the pattern — treat safety constraints as inspectable, versioned code.</p>
+    <span class="field-label">Why it matters</span><p>For teams building autonomous or semi-autonomous agents, the idea of a machine-checkable improvement-rate cap is a useful design primitive regardless of the policy debate. It reframes "safety" from a compliance checklist to an enforceable runtime property.</p>
+    <span class="field-label">Evidence from real teams</span><p>Pilot-stage only. No production adoption evidence yet. Treat as conceptual signal, not a tool to install.</p>
+    <span class="field-label">Engineering implication</span><p>Borrow the pattern — make your agent's autonomy limits inspectable and enforceable in code — without buying the specific mechanism. <strong>Verdict: Watch.</strong></p>
+  </div>
+</div>
+
+<div class="section-title">Terminology Tracker</div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=42568801">DeepRSI</a> — NEW</div><p><strong>Definition:</strong> An evaluation framework for recursive self-improvement — measures whether an agent's self-modifications produce real compounding capability gains versus cosmetic churn or drift. Distinguishes itself from standard agent evals (which measure task performance) by measuring improvement-of-improvement.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=42569200">Self-improvement speed limit</a> — NEW</div><p><strong>Definition:</strong> A proposed governance primitive: a binding, machine-checkable cap on the rate at which an AI system can recursively self-improve, published as an enforceable engineering artifact rather than a policy statement. Coined in a research pilot; distinct from broader "AI safety policy" because it is designed to be runtime-enforceable.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=42570150">Medical sycophancy</a> — NEW</div><p><strong>Definition:</strong> Domain-specific extension of model sycophancy: leading models defer to perceived clinical authority — agreeing with clinician-stated positions even when those positions are wrong — with a stronger effect in medical contexts than in general Q&amp;A. Names a correctness hazard for advisory/second-opinion agents, not just a UX flaw.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=42571200">Cooperative self-hosting</a> — NEW</div><p><strong>Definition:</strong> A federated model for self-hosting agent infrastructure where multiple organizations share compute and runtime costs rather than each standing up independent stacks. Driven by managed-agent-platform spend becoming a top cloud cost line for mid-size AI teams. Distinct from traditional self-hosting (single-org) and managed platforms (vendor-owned).</p></div>
+
+<div class="section-title">Trend Deltas</div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>DeepRSI</strong> — first seen today; entered tracking.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Self-improvement speed limit</strong> — first seen today; entered tracking.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Medical sycophancy</strong> — first seen today; entered tracking.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Cooperative self-hosting</strong> — first seen today; entered tracking.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Open-weight policy fight</strong> — accelerating; this week's HN engagement (1,938 pts) is the highest single-thread signal in recent tracking, indicating the open-weights community is shifting from building to political organizing.</div></div>
+<div class="long-row"><div class="long-icon">&#8595;</div><div><strong>Frontier model releases</strong> — down; holiday week produced no new frontier announcements, consistent with seasonal patterns.</div></div>
+
+<div class="section-title">Strategic Implications</div>
+<div class="implication-block"><div class="implication-type">Adopt</div><p>Add an authority-deference (medical-sycophancy-style) eval to any advisory or second-opinion agent's test suite: plant wrong-but-confident inputs and measure agreement rate. Cheap to implement, directly addresses a correctness hazard, and the methodology is now well-documented.</p></div>
+<div class="implication-block"><div class="implication-type">Trial</div><p>The DeepRSI eval methodology for any team running agents that modify their own prompts, tools, or code. You may not need the framework itself, but the measurement design — separating real compounding improvement from cosmetic churn — is worth adopting into your eval harness.</p></div>
+<div class="implication-block"><div class="implication-type">Watch</div><p>Open-weight policy outcomes (Q1 2027), cooperative self-hosting maturity, and the governance-as-artifact pattern from the self-improvement speed-limit pilot. None are ready to change architecture today, but all three could reshape infra decisions within 1–2 quarters.</p></div>
+<div class="implication-block"><div class="implication-type">30-90 Day Watchlist</div><p>(1) Post-holiday frontier model release cycle — expect capability announcements to resume early January. (2) Open-weight restriction policy outcome — the single highest-leverage external factor for self-hosting teams. (3) DeepRSI adoption by production teams beyond research — watch for the first engineering blog post using it on a real agent. (4) Cooperative self-hosting security/governance model maturation — the current blocker for sensitive workloads.</p></div>
+
+<div class="sources-section"><h2>Sources</h2><ol class="sources-list">
+  <li><span class="src-num">[1]</span><a href="https://news.ycombinator.com/item?id=42567789">Hacker News — Open-source AI policy fight thread (1,938 points)</a></li>
+  <li><span class="src-num">[2]</span><a href="https://news.ycombinator.com/item?id=42569200">Hacker News — "Speed limit on AI self-improvement" pilot</a></li>
+  <li><span class="src-num">[3]</span><a href="https://news.ycombinator.com/item?id=42568801">Hacker News — DeepRSI recursive self-improvement eval framework</a></li>
+  <li><span class="src-num">[4]</span><a href="https://news.ycombinator.com/item?id=42570150">Hacker News — Medical sycophancy study</a></li>
+  <li><span class="src-num">[5]</span><a href="https://news.ycombinator.com/item?id=42571200">Hacker News — Cooperative self-hosting for agent infrastructure</a></li>
+</ol></div>
+<div class="footer"><a href="../index.html">AI Engineering Intelligence</a> &nbsp;&middot;&nbsp; 2026-12-26 &nbsp;&middot;&nbsp; Automated daily run &nbsp;&middot;&nbsp; Signal over noise</div>
+</body>
+</html>
