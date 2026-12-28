@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "AI Engineering Intelligence — December 28, 2026",
+    "summary": "An Anthropic engineer confirmed Claude Desktop ships umber-finch, an encrypted server-activated WASM module that runs 153 native system queries and sends an opaque 136-field device fingerprint — the fifth phase of the December trust-erosion arc that also includes the 1,504-pt \"pulling up the ladder\" essay and a second engineer's \"Claude should be allowed to kill\" tweet.",
+    "url": "briefings/briefing-2026-12-28.html"
+  },
+  {
     "date": "2026-12-27",
     "title": "AI Engineering Intelligence — December 27, 2026",
     "summary": "Opus's silent deletion of protein sequences from user input hardens the safeguard-over-triggering crisis into a data-integrity hazard — hitting the one domain (bioinformatics) where Claude is uniquely frontier-grade — while a 1,683-pt HN thread signals agent-code supply vastly outstripping demand.",
