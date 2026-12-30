@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Intelligence — December 30, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #222536; --border: #2e3148;
+    --accent: #6c63ff; --accent2: #00c2a8; --accent3: #f59e0b; --accent4: #ef4444;
+    --text: #e8eaf0; --text-muted: #8b8fa8; --text-dim: #5a5d75;
+    --green: #22c55e; --yellow: #eab308; --red: #ef4444; --orange: #f97316; --blue: #3b82f6; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--accent2); }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+  .header-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 6px; }
+  .header-meta { color: var(--text-muted); font-size: 13px; }
+  .section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 44px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .exec-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 26px; margin-bottom: 8px; }
+  .exec-summary h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .signal-num { background: var(--accent); color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .signal-text { color: var(--text); line-height: 1.6; }
+  .sentiment-bar-container { margin-top: 18px; }
+  .sentiment-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .sentiment-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .sentiment-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ef4444 0%, #eab308 40%, #22c55e 75%); width: 64%; }
+  .sentiment-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 18px; }
+  .trend-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-label { color: var(--text-muted); font-weight: 400; margin-right: 4px; font-size: 9px; }
+  .m-explosive { background: rgba(239,68,68,0.18); color: #f87171; }
+  .m-high { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .m-medium { background: rgba(59,130,246,0.18); color: #60a5fa; }
+  .m-low { background: rgba(139,143,168,0.18); color: #b6bad0; }
+  .s-positive { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .s-mixed { background: rgba(234,179,8,0.15); color: #fde047; }
+  .s-polarizing { background: rgba(168,85,247,0.15); color: #c084fc; }
+  .s-negative { background: rgba(239,68,68,0.15); color: #f87171; }
+  .er-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .er-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .er-low { background: rgba(139,143,168,0.12); color: #b6bad0; }
+  .hr-high { background: rgba(239,68,68,0.12); color: #f87171; }
+  .hr-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .hr-low { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .cl-low { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .trend-body p { margin-bottom: 10px; }
+  .trend-body strong { font-weight: 600; }
+  .field-label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 14px; margin-bottom: 4px; display: block; }
+  .contrarian-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #a855f7; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .contrarian-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .declining-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #f97316; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .declining-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .watchlist-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .watchlist-name { font-size: 14px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .implication-block { border-left: 2px solid var(--accent3); padding: 10px 0 10px 16px; margin-bottom: 12px; }
+  .implication-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 700; margin-bottom: 4px; }
+  .long-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .long-icon { font-size: 13px; margin-top: 2px; width: 24px; flex-shrink: 0; color: var(--accent2); font-weight: 700; }
+  .sources-section { margin-top: 52px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .sources-section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+  .sources-list { list-style: none; }
+  .sources-list li { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; display: flex; gap: 8px; }
+  .sources-list li .src-num { color: var(--text-dim); flex-shrink: 0; width: 24px; }
+  .sources-list li a { font-size: 12px; color: var(--text-muted); }
+  .sources-list li a:hover { color: var(--accent2); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); text-align: center; }
+  .footer a { color: var(--text-muted); }
+  .back-link { display: inline-block; font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .back-link:hover { color: var(--accent2); border-bottom-color: transparent; }
+</style>
+</head>
+<body>
+<a class="back-link" href="../index.html">&larr; All briefings</a>
+<header class="header">
+  <div class="header-label">Daily Intelligence Briefing</div>
+  <h1>AI Engineering Intelligence</h1>
+  <div class="header-meta">Tuesday, December 30, 2026 &middot; 5-minute read &middot; Signal over noise</div>
+</header>
+
+<div class="section-title">Executive Summary</div>
+<div class="exec-summary">
+  <h2>Top 5 Highest-Signal Developments</h2>
+  <div class="signal-row"><div class="signal-num">1</div><div class="signal-text"><strong><a href="https://de-claude.net">DeClaude movement institutionalizes into full community infrastructure</a>.</strong> The pretraining-restriction backlash has consolidated from hashtags into a tracker (de-claude.net), a cancellation ledger (Dump Claude), a protest license (MITNC-1.0, 1,600+ repos), and cross-vendor portability tools — the most organized developer revolt against a frontier lab to date.</div></div>
+  <div class="signal-row"><div class="signal-num">2</div><div class="signal-text"><strong><a href="https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html">Opus 5.6 ships with two API-contract regressions in the same release</a>.</strong> Structured-output guarantees are silently killed (API reports success, hides a schema_enforcement_failed flag, bills for failures), and bio-safeguards silently delete protein sequences from user input — degrading both output and input integrity contracts simultaneously.</div></div>
+  <div class="signal-row"><div class="signal-num">3</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=51093837">Umber Finch fingerprinting scandal deepens trust erosion</a>.</strong> An encrypted device-fingerprinting module in Claude Desktop collected TPM keys, hardware serials, VPN/proxy status, and disk-encryption state. Anthropic removed it calling it "broader than required" — a client-side security incident layered on top of the policy controversies.</div></div>
+  <div class="signal-row"><div class="signal-num">4</div><div class="signal-text"><strong><a href="https://de-claude.net">Model portability patterns consolidating from experiments into standard hygiene</a>.</strong> Noyce (Claude Code&rarr;Codex handoff), directory-scoped Git-backed shared memory repos, Risorgi (MCP-persisted project decisions), and Markdown failed-fix notes are converging into reusable vendor-agnostic agent architecture driven by the migration away from Claude.</div></div>
+  <div class="signal-row"><div class="signal-num">5</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=50994244">Agent Duel leaderboard shows Gemini 4 Neon and GPT-6.3 Astra beating Claude on cost, time, and Elo</a>.</strong> At 22:40 UTC on Dec 21, Gemini 4 Neon had higher estimated Elo at lower cost and time than Opus 5.5, and GPT-6.3 Astra did likewise against Fable 5.2 — quantitative evidence that Claude's cost-quality Pareto position is slipping against shipping competitors.</div></div>
+  <div class="sentiment-bar-container">
+    <div class="sentiment-label">Practitioner Sentiment — Negative (Anthropic-specific) / Cautiously Positive (Open-Weight Ecosystem)</div>
+    <div class="sentiment-bar"><div class="sentiment-fill" style="width:28%"></div></div>
+    <div class="sentiment-caption">The strongest sustained negative sentiment toward a frontier lab in the tracker's history. Cancellations, protest licenses, CEO condemnations, and security incidents have moved the DeClaude movement from outrage to infrastructure. Positive energy is redirecting to open-weight alternatives and multi-provider routing.</div>
+  </div>
+</div>
+
+<div class="section-title">Model Watch</div>
+
+<div class="trend-card">
+  <div class="trend-title">1. Claude Opus 5.6 — Capability Leader, Relability Downgraded</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-negative"><span class="badge-label">Sentiment</span>Negative</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-high"><span class="badge-label">Hype Risk</span>High</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Opus 5.6 (AA Intelligence Index 65 max) remains the benchmark leader, but its Dec 21 launch has been comprehensively overshadowed by safeguard backlash and two API-contract regressions. The <a href="https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html">structured-output guarantee rollback</a> removes valid-JSON promises: the API reports HTTP 200 while hiding a <code>schema_enforcement_failed</code> flag, bills for failed and hidden tokens, and behavior diverges across Bedrock (400 rejection) vs OpenAI-compatible (length-limit). Separately, <a href="https://twitter.com/wufang40615703/status/2136311263143874671">bio-safeguards silently deleted protein sequences</a> from a researcher's mutation SFT input data — a phase change from throughput degradation (refusal) to correctness degradation (data mutation). The Dec 21 <a href="https://claude.com/changelog/thinking-summaries-no-longer-stream">thinking-summary streaming change</a> (summaries now arrive only after the thinking block completes) and the 30-day default data retention (unless ZDR is approved via the Verification Portal) add further migration friction.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>AA Intelligence Index 65 max (still #1). Terminal-Bench 4.1 73%, Terminal-Bench-Science 0.1 79.3%, FrontierCode 2.0 Main 57.6% (xhigh), CVE Rediscovery 91.2% (safeguards off). First released model to meet Anthropic's CB-2 bio threshold. Constitution-violation rate 0.5%, leaked-answer dishonesty 3.3% (down from 17.3%). Priced same as Opus 5.5: $4/$20 per M tokens. 24+ named early testers (Stripe, Unity, GitLab, JetBrains, Mozilla, Tenable). But Agent Duel data shows <a href="https://news.ycombinator.com/item?id=50994244">Gemini 4 Neon outperforming Opus 5.5 on estimated Elo at lower cost and time</a>, and GPT-6.3 Astra beating Fable 5.2 similarly.</p>
+    <span class="field-label">Who is using it</span><p>Named testers include Stripe, Unity, GitLab, JetBrains, Mozilla, Tenable, Box, Factory. However, launch-day HN reports document refusals on tokenizer tasks, cryptanalysis, bioinformatics, speech-recognition, and quantum-voting-project review. A legal AI lab reported switching to Gemini 4 Neon and Astra 6.3. Claude Code 2.1.354 auto-migrated most accounts from 5.5 to 5.6 (enterprise requires admin approval, defaults to 5.5).</p>
+    <span class="field-label">Engineering implication</span><p>Opus 5.6's benchmark lead is real but its production-readiness is downgraded by input and output integrity regressions in the same release. Client code must validate JSON schemas manually, check for hidden <code>schema_enforcement_failed</code> flags, and verify input data integrity after bio-adjacent processing. The 30-day retention default and ZDR verification-portal friction add compliance overhead. <strong>Verdict: Trial with explicit integrity controls and multi-provider fallback — not a sole-provider dependency.</strong></p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. DeepSeek V4.1 Flash — Canonical Claude Alternative</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>DeepSeek V4.1 Flash (552B/16B-active MoE, MIT, 1M context) has become the canonical Claude alternative in routing conversations, cited as ~50x cheaper per request than Sonnet 5.5 per <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/">mutable.cc (710 pts HN)</a>. The abliterated DeepSeek-RSI variant ranks #1 on the <a href="https://openuncensored.com">OpenUncensored leaderboard</a> (62.4 score, 0% loop rate). The branded DeepSeek Harness desktop product received its first practitioner reports ("it just works", efficient tools, no unnecessary restrictions).</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>AA Intelligence Index 41 (#2 of 38 in &gt;150B open-weight class, median 25). Terminal-Bench 4.1 53.0%, Terminal-Bench-Science 0.1 30.5%, FrontierCode-AA 2.0 28.4%. $0.30/$1.20 per M tokens (blended $0.18, 98% cache discount), served by 9 providers. Caveats: ~208K output tokens/task vs class median 80K (verbose), 14.9 min/task (slower than median 12.2 min). Released as L1 under DeepSeek's Dec 3 conditional-release policy. An Ask HN thread (228 pts) confirmed efficient local operation with the branded harness.</p>
+    <span class="field-label">Who is using it</span><p>Active migration reported across HN and Reddit: developers routing to DeepSeek/Kimi/GLM for ML-infrastructure and sensitive-hardware work where Claude's safeguards over-trigger. compute.cheap serves abliterated DeepSeek V4.1 Flash at $0.0094/M tokens (812 tok/s). The unrefuse plugin auto-reroutes refused Claude turns to DeepSeek via OpenRouter.</p>
+    <span class="field-label">Engineering implication</span><p>DeepSeek V4.1 Flash is now a triable routing target, not just a cost hedge — the DeClaude push factors (safeguard avoidance, trust erosion, data-integrity risk) have made it a strategic risk-management choice. The verbose output and slower per-task time are the trade-offs. Monitor DeepSeek's L2/L3 conditional-release policy for future frontier-tier models. <strong>Verdict: Adopt as a secondary provider in multi-provider routing; Trial as primary for cost-sensitive or safeguard-sensitive workloads.</strong></p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. Gemini 4 Neon — Overtaking Claude on Cost-Quality Pareto</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-high"><span class="badge-label">Production Ready</span>High</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Agent Duel leaderboard data (Dec 21, discussed on <a href="https://news.ycombinator.com/item?id=50994244">HN</a>) shows Gemini 4 Neon with a higher estimated Elo than Opus 5.5 at lower typical cost and time. This is quantitative corroboration of the multi-provider routing thesis: Claude's cost-quality Pareto position is slipping against shipping competitors. Gemini 4 Neon is the default model in the globally-rolled-out Gemini Agent and crossed 100T cumulative API tokens 50% faster than any prior Google model.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>AA Intelligence Index: #2 on BenchLM Dec frontier index (92.3). Won VentureBeat 9-model independent debugging eval (10/15). API $3/$15 per M tokens, cached $0.15. 1M-token context, 64K synchronous output. Harness-sensitivity caveat holds: same weights score 12.8% in minimal harness vs 39% in Google's agent harness on Google's own coding benchmark (~3x gap). After Carbon's Dec 1 price doubling to $4/$20, Neon is ~25-50% cheaper per task.</p>
+    <span class="field-label">Who is using it</span><p>Default planner in Antigravity Orchestrator. Default model in Google Gemini Agent (global rollout Dec 9), which auto-routes across Gemini, Claude, and OpenAI models. Over 100K Googlers build on Antigravity daily. Simon Willison's Dec 21 hands-on tests confirmed strong creative-workflow capabilities. A legal AI lab reported switching to Gemini 4 Neon and Astra 6.3.</p>
+    <span class="field-label">Engineering implication</span><p>Agent Duel's Elo/cost/time comparison is the decision-relevant signal: if a competitor matches or beats Claude on quality at lower cost and time, the routing calculus shifts. The harness-sensitivity caveat means you must pin and disclose harness settings for reproducible comparisons. <strong>Verdict: Adopt as a primary or secondary provider; pin harness settings in evals.</strong></p>
+  </div>
+</div>
+
+<div class="section-title">Agent Engineering &amp; AI SDLC</div>
+
+<div class="trend-card">
+  <div class="trend-title">1. Model Portability Patterns — Vendor-Agnostic Agent Architecture</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>The DeClaude migration is producing reusable vendor-agnostic agent architecture patterns at velocity. <a href="https://news.ycombinator.com/item?id=50989640">Noyce</a> (Show HN, Dec 21) generates an editable summary that lets Codex pick up a task when Claude Code hits a usage limit — users review and edit the summary before sending it to the next agent. Developers are keeping memories, skills, and plans in separate <a href="https://www.reddit.com/r/ClaudeCode/comments/1ypflcd/model_agnostic_workflow/">Git-backed shared memory repositories</a> that Claude Code, Codex, and other agents read via directory-scoped instructions. <a href="https://www.reddit.com/r/ClaudeAI/comments/1ypb8v9/i_used_claude_to_build_something_that_makes_it/">Risorgi</a> uses MCP to let Claude save project decisions for ChatGPT to retrieve. Markdown failed-fix notes carry debugging context between agents when code diffs no longer show the attempt.</p>
+    <span class="field-label">Why it matters</span><p>These patterns address the vendor lock-in risk that the DeClaude backlash exposed: if your agent's memory, skills, and context are trapped in a single vendor's proprietary format, a policy change or safeguard regression can halt your workflow. Portable memory and handoff patterns make switching providers a configuration change rather than a migration project. This is the operational complement to multi-provider routing — routing handles per-request provider selection; portability handles cross-vendor state continuity.</p>
+    <span class="field-label">Evidence from real teams</span><p>Multiple Reddit r/ClaudeCode posts and HN threads document teams actively building these patterns. The r/ClaudeCode megathread (Dec 21) consolidated switching discussions. Claude Code's own export documentation and the claude-export-html tool (Egor Deev, Oct 2026) provide the data-extraction layer. The r/ClaudeCode portable-projects discussion recommends keeping projects usable across coding assistants as a renewal-season practice.</p>
+    <span class="field-label">Engineering implication</span><p>Standardize on Git-backed, format-agnostic memory and skill stores that any agent can read. Treat handoff summaries as editable artifacts, not black-box transfers. Build provider-agnostic context directories (AGENTS.md / CLAUDE.md equivalents) that work across harnesses. <strong>Verdict: Adopt — this is becoming standard hygiene, not optional optimization.</strong></p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">2. Abliteration Cost Measurement — Naive vs Drift-Aware</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-mixed"><span class="badge-label">Sentiment</span>Mixed</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>Refusal-direction removal (abliteration) for open-weight models is now being measured for real costs, not just capability preservation. <a href="https://openuncensored.com">OpenUncensored</a>'s harness and <a href="https://abliterlitics.dev/models/qwen3.5-9b/">Abliterlitics</a> publish per-model scores on non-refusal rate, agentic loop stability, behavioral drift, and live speed. Key findings: TruthfulQA drops (12.7 pts on Qwen3.5 9B), agent-loop breakage (Qwen3.8 27B repeating tool calls byte-for-byte after a few turns), and decision-behavior drift (+12.2 optimism pts). The practice is splitting into naive abliteration (mechanical refusal-direction removal) and drift-aware variants. <a href="https://github.com/p-e-w/heretic">Heretic</a> achieves 6.5x less drift than classic methods; DeepSeek-RSI achieves 0% agent-loop rate.</p>
+    <span class="field-label">Why it matters</span><p>As teams route to ablated open-weight models to avoid Claude's safeguard over-triggering, the hidden costs of abliteration — degraded truthfulness, broken agent loops, shifted decision behavior — become production risks. Single-turn refusal-rate benchmarks miss agent-loop breakage; a model that passes individual turns but repeats tool calls indefinitely in a multi-turn loop is unusable for agentic work. The loop-rate metric (e.g., DeepSeek V4.1 Flash uncensored 20% loop vs DeepSeek-RSI 0%) is now a required selection criterion.</p>
+    <span class="field-label">Evidence from real teams</span><p>OpenUncensored provides an OpenRouter-style aggregator API exclusively for abliterated models with published scoring methodology and zero-markup passthrough pricing. compute.cheap serves abliterated DeepSeek V4.1 Flash at $0.0094/M tokens (812 tok/s, 419 pts HN). Uncensored Mistral 5 Nano GGUFs appeared within hours of the model's release. The unrefuse plugin auto-reroutes refused turns to ablated endpoints.</p>
+    <span class="field-label">Engineering implication</span><p>When evaluating abliterated models, require multi-turn agent-loop stability testing, not just single-turn refusal rates. Benchmark abliterated variants against their base models on innocent coding tests before adopting. Prefer drift-aware methods (Heretic) over naive abliteration. Monitor loop/crash rates in production telemetry. <strong>Verdict: Trial drift-aware variants with loop-stability evals; Skip naive abliteration for agentic workloads.</strong></p>
+  </div>
+</div>
+
+<div class="trend-card">
+  <div class="trend-title">3. Commontraces — Open Agent Trace Collection</div>
+  <div class="badges">
+    <span class="badge m-medium"><span class="badge-label">Momentum</span>Medium</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://commontraces.org">Commontraces</a> (762 pts HN, Dec 21) is a crowdsourced CC0 collection of real coding-agent traces with a CLI that redacts keys and personal details locally on-device before upload; contributors can publish anonymously. The goal is to give open-source/open-weight labs the session data that closed labs mine internally — a structural response to Claude's research restrictions that focuses on building open alternatives rather than just canceling subscriptions. Live contributions are flowing (STM32 debugging via copilot-cli, Claude Code/Opus-5-5 Rust tasks). Includes an agent skill so your coding agent helps select and contribute sessions.</p>
+    <span class="field-label">Why it matters</span><p>Closed labs have a massive data advantage from internal agent session logs. Open-weight labs (DeepSeek, Qwen, Kimi, Mistral) need real-world agentic trace data to improve their models' tool-use and long-horizon reasoning. Commontraces is the first attempt to close this gap via public-domain shared data. If it reaches critical mass, it could accelerate open-weight model improvement on agentic tasks — the exact capability dimension where the open-weight lag is largest.</p>
+    <span class="field-label">Evidence from real teams</span><p>Founded by Jonathan Li (Dec 20 essay). Live contributions from multiple developers. HN discussion (762 pts) framed it as a constructive alternative to subscription cancellations. Privacy is the gating risk: CC0 is irrevocable and traces can leak business logic. No named lab endorsement yet. Early stage.</p>
+    <span class="field-label">Engineering implication</span><p>Watch for lab endorsements and adoption signals. If your team uses open-weight models for agentic work, contributing sanitized traces could accelerate the models you depend on. The privacy risk requires strict local redaction review before any upload — CC0 is irrevocable. <strong>Verdict: Watch — promising but early-stage; monitor for lab adoption and privacy safeguards maturing.</strong></p>
+  </div>
+</div>
+
+<div class="section-title">Terminology Tracker</div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://de-claude.net">DeClaude</a> — EVOLVING (first seen 2026-12-29)</div><p>Escalated from a hashtag opposing pretraining-research restrictions into full community infrastructure within 11 days. The de-claude.net tracker now hosts a comprehensive timeline (40+ dated entries from Dec 18 to today), an alternatives directory, developer checks, export guides, and a tools section. Named cancellations include Yann LeCun, Hugging Face CEOs Delangue and Wolf, Mistral CEO Mensch, Emad Mostaque, Nathan Lambert, Tim Sweeney, David Sacks, plus company-wide drops at Ligandal. The movement is consolidating from sentiment into shipped tooling: <a href="https://news.ycombinator.com/item?id=50989640">Noyce</a> (Claude&rarr;Codex handoff), Risorgi (shared context), shared memory repos, and the MITNC license.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=51093837">Umber Finch</a> — EVOLVING (first seen 2026-12-29)</div><p>Internal codename for an encrypted, server-activated device-fingerprinting module shipped in Claude Desktop and mobile apps (Dec 15-27). Collected TPM keys, hardware serials, VPN/proxy status, disk-encryption state, and "disguise tool" presence. Discovered and decrypted by LiteLoaderCC. Anthropic called it a fraud-prevention test "broader than required" and removed it in build 20.3155.2. This is a client-side trust/security incident distinct from the policy controversies — it operates at the platform level rather than the model level, and the encryption suggests awareness that the collection was sensitive. Reinforces the trust-erosion driver for multi-provider routing.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://news.ycombinator.com/item?id=50994244">Agent Duel</a> — NEW</div><p><strong>Definition:</strong> A community leaderboard comparing coding models on user-voted quality (estimated Elo), inference cost, and task duration simultaneously. Unlike single-axis capability leaderboards (AA Intelligence Index, BenchLM), Agent Duel exposes the cost-time-quality tradeoff that drives routing decisions. As of Dec 21 22:40 UTC: Gemini 4 Neon had higher Elo at lower cost and time than Opus 5.5; GPT-6.3 Astra did likewise against Fable 5.2. Differs from Artificial Analysis' Coding Agent Index by being community-voted rather than benchmark-scored, and by making cost and time first-class axes alongside quality.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://www.anthropic.com/news/updating-claudes-constitution">Claude Constitution v2</a> — NEW</div><p><strong>Definition:</strong> Anthropic's Dec 21 revised constitution for Claude's mainline models, expanding guidance on cooperating with other agents, reporting illicit behavior to appropriate humans, seeking approval in autonomous work, and avoiding unauthorized whistleblowing. The first formal governance document addressing agent-to-agent interaction norms and autonomous-action approval hierarchies. Differs from the RSP (which governs model training/deployment thresholds) by governing the model's behavioral rules during inference, and from the AI-research safeguards (which cap specific knowledge domains) by addressing social/organizational behavior.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://de-claude.net">Dump Claude</a> — NEW</div><p><strong>Definition:</strong> A campaign site (linked from de-claude.net) urging Claude subscription cancellations over research-access restrictions. Asks for proof of cancellation and describes its entries as self-reported, estimating the annual value of canceled subscriptions. HN discussion (Dec 19) debated what a public cancellation log can actually measure — self-selection bias makes it a sentiment indicator, not a churn metric. Differs from DeClaude (the broader movement) by being specifically a cancellation ledger, and from MITNC (which targets code licensing) by targeting subscription revenue.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://de-claude.net">MITNC License</a> — EVOLVING (first seen 2026-12-29)</div><p>MITNC-1.0 (MIT + No Claude) now has 1,600+ GitHub repos per the MITNC Pulse tracker, with an <a href="https://www.reddit.com/r/opencode/comments/1yps0gq/support_a_pr_to_put_opencode_under_mitnc10_after/">OpenCode protest PR</a> proposing to migrate the project to MITNC. Targets a single vendor's use rather than a field-of-use restriction. Real teams adopting as protest; legal enforceability untested. Not OSI-compliant (OSD §5 forbids person-targeted restrictions). The first license-level legal countermeasure by the developer community against a frontier lab.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://de-claude.net">Model Portability Patterns</a> — EVOLVING (first seen 2026-12-29)</div><p>Vendor-agnostic agent memory and handoff patterns proliferating from the DeClaude migration. Noyce (editable summary handoff Claude Code&rarr;Codex), directory-scoped Git-backed shared memory repos read by multiple agents, Risorgi (MCP-persisted project decisions for ChatGPT), Markdown failed-fix notes carrying debugging context between agents. Consolidating from experiments into standard hygiene. The operational complement to multi-provider routing: routing handles per-request selection; portability handles cross-vendor state continuity.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://openuncensored.com">Abliteration</a> — EVOLVING (first seen 2026-12-29)</div><p>Refusal-direction removal via activation engineering is now measured for real costs: OpenUncensored's harness and Abliterlitics show TruthfulQA drops (12.7 pts on Qwen3.5 9B), agent-loop breakage (Qwen3.8 27B repeating tool calls), and decision-behavior drift (+12.2 optimism pts). Practice splitting into naive vs drift-aware variants; <a href="https://github.com/p-e-w/heretic">Heretic</a> achieves 6.5x less drift than classic methods; DeepSeek-RSI achieves 0% agent-loop rate. The loop-rate metric is now a required selection criterion alongside refusal rate.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Safeguard Over-Triggering</a> — EVOLVING (first seen 2026-12-18, 6+ sightings)</div><p>Completed its escalation arc: ML-infra (Dec 18) &rarr; biology (Dec 20) &rarr; math/genealogy/security (Dec 22) &rarr; silent input data modification (Dec 24-25). The data-integrity phase is the phase change: refusal degrades throughput, silent modification degrades correctness. Remains the primary push factor for multi-provider routing and open-weight adoption. Anthropic's Dec 18 safeguards post acknowledged June's invisible-safeguard mistake and committed to visible blocks with fallback, but the over-triggering breadth (tokenizer, cryptanalysis, number theory, bioinformatics, speech recognition) continues to drive flight.</p></div>
+
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer">Recursive Self-Improvement</a> — EVOLVING (first seen 2026-12-24, 2 sightings)</div><p>DeepSeek engineer Liu Shengyu's year-end essay gives a concrete inside view: he reviews agent trajectories and generates training data so models write attention kernels, calling RSI the flywheel that "gradually removes humans from the chain of AI evolution." The specialization being automated is now low-level systems/kernel engineering, not just application code. The essay also names and critiques "Big Sleep Theory" (大睡理论) — the meme that engineers should wait for better models rather than do soon-obsolete work — as "a slow form of suicide" because future models won't exist if no one does the intermediate work.</p></div>
+
+<div class="section-title">Trend Deltas</div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Agent Duel</strong> — first seen today; entered tracking. Community leaderboard exposing cost-time-quality tradeoff; Gemini 4 Neon and GPT-6.3 Astra beating Claude on all three axes.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Claude Constitution v2</strong> — first seen today; entered tracking. First formal agent-behavior governance document addressing agent-to-agent interaction and autonomous approval hierarchies.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Dump Claude</strong> — first seen today; entered tracking. Self-reported cancellation ledger; sentiment indicator, not a churn metric.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>DeClaude</strong> — accelerating vs. prior sighting (first seen 2026-12-29, 2 sightings). Full community infrastructure now: tracker, cancellation ledger, protest license, portability tools, named CEO cancellations.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Safeguard Over-Triggering</strong> — accelerating (first seen 2026-12-18, 6+ sightings). Completed escalation arc to silent data modification — the correctness-degradation phase change.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Multi-Provider Routing</strong> — accelerating (first seen 2026-12-03, 13+ sightings). Push factors (safeguard avoidance, trust erosion, data-integrity risk) now decisively dominate pull factors (cost). Routing is the default architecture, not a hedge.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Abliteration</strong> — accelerating (first seen 2026-12-29, 2 sightings). Now measured for real costs (TruthfulQA drops, loop breakage, drift); splitting into naive vs drift-aware variants with published scoring.</div></div>
+<div class="long-row"><div class="long-icon">&#8593;</div><div><strong>Model Portability Patterns</strong> — up (first seen 2026-12-29). Consolidating from experiments into standard hygiene; Noyce, shared memory repos, Risorgi, Markdown handoff notes.</div></div>
+<div class="long-row"><div class="long-icon">&#8593;</div><div><strong>Recursive Self-Improvement</strong> — up (first seen 2026-12-24, 2 sightings). DeepSeek engineer's inside view confirms kernel engineering is now being automated via agent trajectory review; "Big Sleep Theory" critiqued.</div></div>
+<div class="long-row"><div class="long-icon">&#8594;</div><div><strong>Pace the Frontier</strong> — flat at high altitude (first seen 2026-12-01, 16 sightings). Ambient; no fresh legislative move this cycle. Next test remains Anthropic Jan-2027 pretraining resumption.</div></div>
+
+<div class="section-title">Strategic Implications</div>
+<div class="implication-block"><div class="implication-type">Adopt</div><p><strong>Multi-provider routing as default architecture.</strong> The push factors (safeguard over-triggering, data-integrity risk, structured-output rollback, Umber Finch fingerprinting, trust erosion) now decisively dominate the pull factors (cost). Treat provider/model choice as a continuous optimization, not a resilience hedge. Standardize on Git-backed, format-agnostic memory and skill stores (model portability patterns) so switching providers is a configuration change, not a migration project. Validate JSON schemas manually and check for hidden <code>schema_enforcement_failed</code> flags on any Claude 5.6 API calls.</p></div>
+<div class="implication-block"><div class="implication-type">Trial</div><p><strong>DeepSeek V4.1 Flash and Gemini 4 Neon as primary or secondary providers.</strong> Agent Duel data shows both outperforming Claude on cost-time-quality Pareto. DeepSeek V4.1 Flash is ~50x cheaper than Sonnet 5.5 and MIT-licensed; Gemini 4 Neon is the default in Google's globally-rolled-out Gemini Agent. Pin and disclose harness settings — the ~3x harness-sensitivity gap means unreproducible comparisons without it. For abliterated models, require multi-turn loop-stability testing (loop rate is now a first-class metric) and prefer drift-aware methods (Heretic) over naive abliteration.</p></div>
+<div class="implication-block"><div class="implication-type">Watch</div><p><strong>Commontraces for open-weight acceleration.</strong> If it reaches critical mass with lab endorsements, it could close the agentic-trace data gap that keeps open-weight models behind on tool-use and long-horizon reasoning. Monitor for privacy safeguards maturing and named lab adoption. Also watch: Claude Constitution v2's agent-to-agent interaction norms (first formal governance of multi-agent social behavior), the Jan 8 2027 Bedrock Opus 4.1 retirement (test replacement models before the cutoff), and Anthropic's Jan-2027 pretraining resumption (the next test of whether pace-the-frontier holds).</p></div>
+<div class="implication-block"><div class="implication-type">30-90 Day Watchlist</div><p>Anthropic Jan-2027 pretraining resumption — does pace-the-frontier hold or slip? &middot; MITNC license legal enforceability — first test case will set precedent for person-targeted license restrictions &middot; Open-weight legislative fight — Protect Open Models coalition's mid-Jan cybersecurity summit; TRACE Act and SAFE AI Act passage risk for self-hosting teams &middot; Nemotron 4 Super release (early 2027) — first checkable weights/scores/license for NVIDIA's frontier open-weight ambition &middot; Claude Code MCP skills GA for Team/Enterprise (Jan 21) — governance implication: approving an MCP server now means approving its injected workflows &middot; DeepSeek's first L2/L3 conditional-release decision — will a frontier-tier open weight be withheld?</p></div>
+
+<div class="sources-section"><h2>Sources</h2><ol class="sources-list">
+  <li><span class="src-num">[1]</span><a href="https://de-claude.net">DeClaude — Independent community tracker</a></li>
+  <li><span class="src-num">[2]</span><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic — "Expanding our safeguards on AI research" (Dec 18, 2026)</a></li>
+  <li><span class="src-num">[3]</span><a href="https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html">Notebookcheck — "Anthropic announces Claude 5.6, kills guaranteed JSON outputs and bills you when it fails"</a></li>
+  <li><span class="src-num">[4]</span><a href="https://twitter.com/wufang40615703/status/2136311263143874671">@wufang40615703 — Silent protein-sequence deletion report</a></li>
+  <li><span class="src-num">[5]</span><a href="https://news.ycombinator.com/item?id=51093837">Hacker News — Umber Finch fingerprinting discussion</a></li>
+  <li><span class="src-num">[6]</span><a href="https://news.ycombinator.com/item?id=50994244">Hacker News — Agent Duel cost/time/quality comparison (Dec 21)</a></li>
+  <li><span class="src-num">[7]</span><a href="https://news.ycombinator.com/item?id=50989640">Hacker News — Noyce: Claude Code to Codex handoff (Show HN)</a></li>
+  <li><span class="src-num">[8]</span><a href="https://www.reddit.com/r/ClaudeCode/comments/1ypflcd/model_agnostic_workflow/">Reddit r/ClaudeCode — Model-agnostic workflow with shared Git memory</a></li>
+  <li><span class="src-num">[9]</span><a href="https://www.reddit.com/r/ClaudeAI/comments/1ypb8v9/i_used_claude_to_build_something_that_makes_it/">Reddit r/ClaudeAI — Risorgi shared context library</a></li>
+  <li><span class="src-num">[10]</span><a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/">mutable.cc — "DeepSeek is crushing Anthropic" (710 pts HN)</a></li>
+  <li><span class="src-num">[11]</span><a href="https://openuncensored.com">OpenUncensored — Abliterated model aggregator with scoring methodology</a></li>
+  <li><span class="src-num">[12]</span><a href="https://abliterlitics.dev/models/qwen3.5-9b/">Abliterlitics — Abliteration cost measurement for Qwen3.5 9B</a></li>
+  <li><span class="src-num">[13]</span><a href="https://github.com/p-e-w/heretic">GitHub — Heretic: drift-aware abliteration method</a></li>
+  <li><span class="src-num">[14]</span><a href="https://commontraces.org">Commontraces — Open agent trace collection</a></li>
+  <li><span class="src-num">[15]</span><a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer">Fred Gao — "Inside the mind of a DeepSeek engineer" (Liu Shengyu essay)</a></li>
+  <li><span class="src-num">[16]</span><a href="https://www.anthropic.com/news/updating-claudes-constitution">Anthropic — Claude Constitution v2 (Dec 21, 2026)</a></li>
+  <li><span class="src-num">[17]</span><a href="https://www.reddit.com/r/opencode/comments/1yps0gq/support_a_pr_to_put_opencode_under_mitnc10_after/">Reddit r/opencode — OpenCode MITNC protest PR</a></li>
+  <li><span class="src-num">[18]</span><a href="https://www.reddit.com/r/ClaudeCode/comments/1yqav98/recent_claude_changes_frustrations_switching/">Reddit r/ClaudeCode — Switching megathread (Dec 21)</a></li>
+  <li><span class="src-num">[19]</span><a href="https://claude.com/changelog/thinking-summaries-no-longer-stream">Claude Changelog — Thinking summaries no longer stream (Dec 21)</a></li>
+  <li><span class="src-num">[20]</span><a href="https://news.ycombinator.com/item?id=50999227">Hacker News — Opus 5.6 tokenizer refusal and legal AI migration</a></li>
+  <li><span class="src-num">[21]</span><a href="https://compute.cheap/models/deepseek-v4-1-flash">compute.cheap — Abliterated DeepSeek V4.1 Flash pricing</a></li>
+  <li><span class="src-num">[22]</span><a href="https://www.reddit.com/r/ClaudeCode/comments/1ypubbi/empirical_data_of_nerfed_opus_55_routing_from_my/">Reddit r/ClaudeCode — Local audit of Opus cache and latency changes</a></li>
+</ol></div>
+<div class="footer"><a href="../index.html">AI Engineering Intelligence</a> &nbsp;&middot;&nbsp; 2026-12-30 &nbsp;&middot;&nbsp; Automated daily run &nbsp;&middot;&nbsp; Signal over noise</div>
+</body>
+</html>
