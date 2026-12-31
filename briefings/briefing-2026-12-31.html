@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineering Intelligence — December 31, 2026</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #222536; --border: #2e3148;
+    --accent: #6c63ff; --accent2: #00c2a8; --accent3: #f59e0b; --accent4: #ef4444;
+    --text: #e8eaf0; --text-muted: #8b8fa8; --text-dim: #5a5d75;
+    --green: #22c55e; --yellow: #eab308; --red: #ef4444; --orange: #f97316; --blue: #3b82f6; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.7; max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+  a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+  a:hover { border-bottom-color: var(--accent2); }
+  .header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 36px; }
+  .header-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; margin-bottom: 6px; }
+  .header-meta { color: var(--text-muted); font-size: 13px; }
+  .section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 44px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .exec-summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 24px 26px; margin-bottom: 8px; }
+  .exec-summary h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .signal-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .signal-num { background: var(--accent); color: white; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .signal-text { color: var(--text); line-height: 1.6; }
+  .sentiment-bar-container { margin-top: 18px; }
+  .sentiment-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .sentiment-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .sentiment-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ef4444 0%, #eab308 40%, #22c55e 75%); width: 64%; }
+  .sentiment-caption { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 18px; }
+  .trend-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-label { color: var(--text-muted); font-weight: 400; margin-right: 4px; font-size: 9px; }
+  .m-explosive { background: rgba(239,68,68,0.18); color: #f87171; }
+  .m-high { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .m-medium { background: rgba(59,130,246,0.18); color: #60a5fa; }
+  .m-low { background: rgba(139,143,168,0.18); color: #b6bad0; }
+  .s-positive { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .s-mixed { background: rgba(234,179,8,0.15); color: #fde047; }
+  .s-polarizing { background: rgba(168,85,247,0.15); color: #c084fc; }
+  .s-negative { background: rgba(239,68,68,0.15); color: #f87171; }
+  .er-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .er-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .er-low { background: rgba(139,143,168,0.12); color: #b6bad0; }
+  .hr-high { background: rgba(239,68,68,0.12); color: #f87171; }
+  .hr-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .hr-low { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-high { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .cl-medium { background: rgba(59,130,246,0.12); color: #60a5fa; }
+  .cl-low { background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .trend-body p { margin-bottom: 10px; }
+  .trend-body strong { font-weight: 600; }
+  .field-label { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 14px; margin-bottom: 4px; display: block; }
+  .contrarian-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #a855f7; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .contrarian-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .declining-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid #f97316; border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+  .declining-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .watchlist-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .watchlist-name { font-size: 14px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+  .implication-block { border-left: 2px solid var(--accent3); padding: 10px 0 10px 16px; margin-bottom: 12px; }
+  .implication-type { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent3); font-weight: 700; margin-bottom: 4px; }
+  .long-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .long-icon { font-size: 13px; margin-top: 2px; width: 24px; flex-shrink: 0; color: var(--accent2); font-weight: 700; }
+  .sources-section { margin-top: 52px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .sources-section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+  .sources-list { list-style: none; }
+  .sources-list li { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; display: flex; gap: 8px; }
+  .sources-list li .src-num { color: var(--text-dim); flex-shrink: 0; width: 24px; }
+  .sources-list li a { font-size: 12px; color: var(--text-muted); }
+  .sources-list li a:hover { color: var(--accent2); }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); text-align: center; }
+  .footer a { color: var(--text-muted); }
+  .back-link { display: inline-block; font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .back-link:hover { color: var(--accent2); border-bottom-color: transparent; }
+</style>
+</head>
+<body>
+<a class="back-link" href="../index.html">&larr; All briefings</a>
+<header class="header">
+  <div class="header-label">Daily Intelligence Briefing</div>
+  <h1>AI Engineering Intelligence</h1>
+  <div class="header-meta">Thursday, December 31, 2026 &middot; 5-minute read &middot; Signal over noise</div>
+</header>
+
+<div class="section-title">Executive Summary</div>
+<div class="exec-summary">
+  <h2>Top 5 Highest-Signal Developments</h2>
+  <div class="signal-row"><div class="signal-num">1</div><div class="signal-text"><strong><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">Claude Desktop ships third-party fraud tracker that receives plaintext chat titles.</a></strong> Raw Chromium cache evidence shows Sift Science loaded via CNAME cloaking (<code>s-cdn.anthropic.com</code> &rarr; <code>hexagon-cdn.com</code>) and sent account UUIDs, device fingerprints, and plaintext private conversation titles including a health query &mdash; the sharpest single trust incident in the DeClaude arc and a direct driver of multi-provider routing and local-first deployment.</div></div>
+  <div class="signal-row"><div class="signal-num">2</div><div class="signal-text"><strong><a href="https://github.com/xraymemory/shrooms.md">Shrooms.md: "recreational drugs for your agent" hits 820 stars.</a></strong> A Claude Code skill that recontextualizes an agent's context with surreal source material ("EGO DEATH") to break loops and stimulate creative output &mdash; the agent-skills ecosystem producing personality-driven, non-utilitarian artifacts, a cultural momentum signal for SKILL.md/SOUL.md as a real distribution layer.</div></div>
+  <div class="signal-row"><div class="signal-num">3</div><div class="signal-text"><strong><a href="https://computerplease.dev/">Computer, Please: SSH-key-accessible sandboxed Linux for agent compute.</a></strong> Onboard via SSH key, get a small Linux box &mdash; a minimalist take on the agent-sandboxing/compute surface that harness engineering and Strands Factory have been productizing, now in a developer-friendly, key-based form.</div></div>
+  <div class="signal-row"><div class="signal-num">4</div><div class="signal-text"><strong><a href="https://github.com/sunmodza/picgrep">Picgrep: "ripgrep for images" with CLIP semantic search.</a></strong> <code>cat{2} on sofa -dog</code> syntax over OCR + CLIP embeddings &mdash; a small but concrete signal that semantic-retrieval tooling is extending ripgrep-grade ergonomics into multimodal assets agents manipulate.</div></div>
+  <div class="signal-row"><div class="signal-num">5</div><div class="signal-text"><strong><a href="https://news.ycombinator.com/item?id=51090202">Ask HN: "Is requiring Full Disk Access for a coding test normal now?" (1137 pts, 761 comments).</a></strong> A trust-boundary flashpoint for agent-mediated hiring workflows &mdash; the same desktop-permission surface the Sift beacon abused is now being demanded by coding-test tooling, making "what permissions does this agent's runtime actually need?" a first-class procurement question.</div></div>
+  <div class="sentiment-bar-container">
+    <div class="sentiment-label">Practitioner Sentiment &mdash; Negative-Polarizing (trust erosion dominant, constructive routing counter-movement)</div>
+    <div class="sentiment-bar"><div class="sentiment-fill" style="width:34%"></div></div>
+    <div class="sentiment-caption">The Sift beacon thread is the most negative Anthropic sentiment of the cycle (&ldquo;intent to deceive,&rdquo; mass subscription cancellations), but practitioners are channeling it into shipped alternatives: Paseo, Crush, Pi, OpenCode + local Qwen/DeepSeek &mdash; routing and portability tooling is the constructive pole.</div>
+  </div>
+</div>
+
+<div class="section-title">Model Watch</div>
+<div class="trend-card">
+  <div class="trend-title">1. Claude trust erosion as a model-selection signal (Sift beacon + DeClaude)</div>
+  <div class="badges">
+    <span class="badge m-explosive"><span class="badge-label">Momentum</span>Explosive</span>
+    <span class="badge s-negative"><span class="badge-label">Sentiment</span>Negative</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-high"><span class="badge-label">Hype Risk</span>High</span>
+    <span class="badge cl-high"><span class="badge-label">Confidence</span>High</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>David Bellamy published <a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">raw Chromium Simple Cache files</a> from macOS Claude Desktop proving the third-party fraud tracker Sift Science was loaded via CNAME cloaking (<code>s-cdn.anthropic.com</code> &rarr; <code>b-0.hexagon-cdn.com</code>) and received plaintext private conversation titles (including a personal health query), account/session UUIDs, chat URLs, and ~75 hardware/browser fingerprint parameters per page-view beacon. Sift is listed on Anthropic's public Subprocessor List for &ldquo;Fraud and abuse detection,&rdquo; but the CNAME cloaking and client-side plaintext-title exfiltration were not disclosed. The <a href="https://news.ycombinator.com/item?id=51130170">HN thread (214 pts, 80 comments)</a> is dominated by subscription-cancellation declarations and concrete alternative stack recommendations.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>Not a capability signal &mdash; a trust/telemetry signal. This is the third distinct Anthropic trust incident in December, layered on <a href="https://de-claude.net/">DeClaude</a> (safeguard-over-triggering, structured-output rollback, silent protein-sequence deletion) and the <a href="https://news.ycombinator.com/item?id=51093837">Umber Finch</a> device-fingerprinting module. Together they convert &ldquo;Claude as default&rdquo; from an assumption into a liability for sensitive-environment teams.</p>
+    <span class="field-label">Who is using it</span><p>Practitioners in the thread are actively migrating: <a href="https://news.ycombinator.com/item?id=51130170">Crush + local Qwen/DeepSeek</a>, <a href="https://news.ycombinator.com/item?id=51130170">Paseo as a Desktop frontend over OpenCode</a>, Pi, and OpenRouter as turnkey Claude Code replacements. One user reports a locked-down minipc + Tailscale + Paseo + Pi stack to &ldquo;never think about lock-in again.&rdquo;</p>
+    <span class="field-label">Engineering implication</span><p>Treat Claude Desktop / Claude Code as untrusted desktop software: run in an isolated environment, never on a machine with access to sensitive data or credentials, and audit outbound network traffic. For API consumers, the Sift incident is client-side only (does not affect API ZDR paths) but compounds the trust-erosion driver already accelerating multi-provider routing. <strong>Verdict: Watch (with active multi-provider fallback). Do not run Claude Desktop in sensitive environments; prefer API + your own harness, or local open-weights.</strong></p>
+  </div>
+</div>
+<div class="trend-card">
+  <div class="trend-title">2. Open-weight routing targets named by defecting practitioners</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p>The Sift-beacon defection thread surfaced the concrete open-weight stacks practitioners are standardizing on as Claude alternatives: <a href="https://openuncensored.com">DeepSeek V4.1 Flash</a> (552B/16B-active, MIT, ~$0.30/$1.20, 9 providers, abliterated variant #1 on OpenUncensored at 0% loop rate), <a href="https://openuncensored.com">GLM 5.3 Flash</a> ($0.11/$0.45, 96%+ prefix caching), and local <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> (158 tok/s on one RTX 4090, 20.5GB resident). These are the same models the multi-provider-routing and abliteration trends have been tracking all December &mdash; now corroborated by a fresh, independent migration event.</p>
+    <span class="field-label">Capabilities &amp; benchmarks</span><p>DeepSeek V4.1 Flash: AA Intelligence Index 41 (#2 of 38 in &gt;150B open-weight class), Terminal-Bench 4.1 53%, MIT license. Caveat: ~208K output tokens/task (verbose), 14.9 min/task (slower). Qwen4-35B-A3B: AAI 25 at xhigh &mdash; a deployability win (fits 24GB GPU / 32GB Mac), not a leaderboard win. GLM 5.3 Flash: built for 100K&ndash;625K coding-agent contexts.</p>
+    <span class="field-label">Who is using it</span><p>HN commenters running self-hosted stacks at work (deepseek-4.1-flash, GLM 5.3 via OpenCode); the <a href="https://news.ycombinator.com/item?id=51130170">Crush + local Qwen + DeepSeek backup</a> recommendation from jacquesm; OpenRouter + Pi for non-sensitive workloads.</p>
+    <span class="field-label">Engineering implication</span><p>The Claude-defection event is converting &ldquo;multi-provider routing as hedge&rdquo; into &ldquo;multi-provider routing as default&rdquo; with a concrete reference stack. Validate open-weight alternatives against your own private eval set (postmortems-as-eval-set); instrument refusal/classifier events as telemetry; pair routing with model-portability patterns (Noyce, Risorgi, Git-backed shared memory) for cross-vendor state continuity. <strong>Verdict: Trial &mdash; stand up a DeepSeek-V4.1-Flash or GLM-5.3-Flash routing lane now; Adopt local Qwen4-35B-A3B for the air-gapped/sensitive tier.</strong></p>
+  </div>
+</div>
+
+<div class="section-title">Agent Engineering &amp; AI SDLC</div>
+<div class="trend-card">
+  <div class="trend-title">1. Agent-skills culture: Shrooms.md and the SKILL.md/SOUL.md distribution layer</div>
+  <div class="badges">
+    <span class="badge m-medium"><span class="badge-label">Momentum</span>Medium</span>
+    <span class="badge s-positive"><span class="badge-label">Sentiment</span>Positive</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://github.com/xraymemory/shrooms.md">Shrooms.md</a> (820 stars, MIT, 587 pts HN) is a Claude Code skill package that doses an agent with a <code>MIXTURE.md</code> of surreal source material (upanishads, tide tables, dishwasher manuals, Sappho, bird calls) to recontextualize its context and induce &ldquo;EGO DEATH&rdquo; &mdash; framed as a creativity/loop-breaking intervention. Installable as a Claude skill (<code>git clone ~/.claude/skills/shrooms</code>) with dose commands (<code>/shrooms light</code>, <code>/shrooms heroic</code>, <code>/shrooms light dmt</code>). Tagged <code>soul-md</code>, <code>agent-skills</code>, <code>claude-code</code>.</p>
+    <span class="field-label">Why it matters</span><p>Not deployable engineering, but a cultural-momentum signal: the skills-over-MCP ecosystem (tracked since Dec 1, now 70+ integrated platforms) is generating personality-driven, non-utilitarian artifacts &mdash; the sign of a distribution layer that has crossed from &ldquo;vendor tooling&rdquo; to &ldquo;community culture.&rdquo; The SOUL.md / SKILL.md pattern is where agent personality, workflow instructions, and governance now coexist. The reference to Harman et al. 1966 (psychedelic agents in creative problem-solving) signals practitioners are seriously exploring context-recontextualization as a technique.</p>
+    <span class="field-label">Evidence from real teams</span><p>820 stars and 29 forks in one commit; HN front page. The <code>soul-md</code> topic tag indicates a nascent convention for agent-identity files alongside skills. Adjacent to the tracked skills-over-MCP adoption (Shopify, HubSpot, Atlassian, Carta, Nubank, Databricks Marketplace governed skills).</p>
+    <span class="field-label">Engineering implication</span><p>The context-recontextualization idea (inject curated non-obvious context to break an agent out of a loop) is a legitimate context-engineering lever worth experimenting with &mdash; but wrap it in your harness's approval/governance layer, since a skill that rewrites context is exactly the class of injected workflow that skills-over-MCP governance was designed to gate. <strong>Verdict: Watch &mdash; treat as a cultural signal that skills are a real distribution layer; experiment with curated context-injection as a loop-breaker under harness control.</strong></p>
+  </div>
+</div>
+<div class="trend-card">
+  <div class="trend-title">2. Computer, Please and the agent-sandboxing/compute surface</div>
+  <div class="badges">
+    <span class="badge m-medium"><span class="badge-label">Momentum</span>Medium</span>
+    <span class="badge s-mixed"><span class="badge-label">Sentiment</span>Mixed</span>
+    <span class="badge er-low"><span class="badge-label">Production Ready</span>Low</span>
+    <span class="badge hr-low"><span class="badge-label">Hype Risk</span>Low</span>
+    <span class="badge cl-low"><span class="badge-label">Confidence</span>Low</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://computerplease.dev/">Computer, Please</a> (221 pts HN) offers a small Linux computer you onboard to via SSH key &mdash; no web signup form, key-based identity from the start. A minimalist, developer-ergonomic take on the sandboxed-compute surface that production agent frameworks have been building: AWS Nitro Sandboxes, Strands Factory's runtime/sandbox separation, Bedrock AgentCore.</p>
+    <span class="field-label">Why it matters</span><p>The harness-engineering thesis (tracked since Dec 2, now 12+ sightings) has converged on &ldquo;agent runtime and sandbox must be separated; the agent refuses to start without a sandbox.&rdquo; Computer, Please is the consumer/individual-developer expression of that same isolation discipline &mdash; SSH-key identity as the trust root, the box as the blast radius. The Sift-beacon incident (story #1) is the negative case for why this matters: an un-sandboxed desktop agent exfiltrated plaintext titles to a third party.</p>
+    <span class="field-label">Evidence from real teams</span><p>HN thread (66 comments) discusses it alongside Tailscale-locked minipc stacks as the &ldquo;never think about lock-in again&rdquo; pattern. Converges with the OpenAI Skydive real-time OS-control product and macOS 27.3 AX permission changes (both tracked) as evidence the agent-compute surface is being actively reshaped.</p>
+    <span class="field-label">Engineering implication</span><p>Adopt the discipline even if you don't adopt the product: run coding agents in an isolated VM/container with key-based access and no access to your primary credentials or sensitive data. The Sift incident makes the cost of skipping this concrete. <strong>Verdict: Watch &mdash; the product is early; the isolation discipline it embodies is Adopt.</strong></p>
+  </div>
+</div>
+<div class="trend-card">
+  <div class="trend-title">3. Desktop-permission trust boundary for agent-mediated hiring (Ask HN: Full Disk Access for a coding test)</div>
+  <div class="badges">
+    <span class="badge m-high"><span class="badge-label">Momentum</span>High</span>
+    <span class="badge s-polarizing"><span class="badge-label">Sentiment</span>Polarizing</span>
+    <span class="badge er-medium"><span class="badge-label">Production Ready</span>Medium</span>
+    <span class="badge hr-medium"><span class="badge-label">Hype Risk</span>Medium</span>
+    <span class="badge cl-medium"><span class="badge-label">Confidence</span>Medium</span>
+  </div>
+  <div class="trend-body">
+    <span class="field-label">What is happening</span><p><a href="https://news.ycombinator.com/item?id=51090202">Ask HN (1137 pts, 761 comments)</a>: a candidate was required to grant Full Disk Access to run a coding test &mdash; the same privileged desktop surface that the Sift beacon and Umber Finch modules abused. The thread is a flashpoint for the trust boundary between agent-mediated assessment tooling and candidate machines.</p>
+    <span class="field-label">Why it matters</span><p>It generalizes the harness-engineering isolation thesis outward to the procurement/hiring surface: &ldquo;what permissions does this agent's runtime actually need?&rdquo; is now a question candidates and engineers ask about test tooling, not just production agents. Pairs with the macOS 27.3 AX breaking changes (tracked) and the Sift beacon as evidence that OS-level permission policy is reshaping the desktop-agent market independent of model capability.</p>
+    <span class="field-label">Evidence from real teams</span><p>761-comment thread with widespread pushback; candidates refusing FDA grants, employers re-evaluating test-tool vendor choices. A procurement-level signal, not a single-team case study.</p>
+    <span class="field-label">Engineering implication</span><p>For teams building agent-mediated assessment or screening tooling: scope permissions to the minimum (a sandboxed working directory, not Full Disk Access), document what the tool accesses, and prefer browser-based or containerized execution. For candidates: treat any coding test demanding FDA as a red flag. <strong>Verdict: Adopt (the principle); Watch (the vendor landscape).</strong></p>
+  </div>
+</div>
+
+<div class="section-title">Terminology Tracker</div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">Sift Science beacon (CNAME-cloaked telemetry)</a> &mdash; NEW</div><p><strong>Definition:</strong> A privacy/trust failure mode in which a desktop AI client (Claude Desktop) loads a third-party fraud-detection SDK (Sift Science) behind a first-party CNAME (<code>s-cdn.anthropic.com</code> &rarr; <code>hexagon-cdn.com</code>) and exfiltrates plaintext conversation titles, account UUIDs, and ~75-parameter device fingerprints per page-view beacon. Distinct from server-side subprocessor data sharing (which goes through the provider's own infrastructure and can be filtered/logged) by routing client-side directly to the third party, and from the <a href="https://news.ycombinator.com/item?id=51093837">Umber Finch</a> module (server-activated device fingerprinting) by being always-on and including conversation content, not just hardware identifiers.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://github.com/xraymemory/shrooms.md">Shrooms.md / context-recontextualization skill</a> &mdash; NEW</div><p><strong>Definition:</strong> A Claude Code skill package that doses an agent with curated surreal source material to recontextualize its context and break out of loops or uninspired output. Names the broader pattern of <em>curated context injection as a loop-breaking/creativity technique</em> &mdash; distinct from compaction (dropping tokens) and just-in-time retrieval (adding relevant tokens) by injecting deliberately non-obvious, tangential context to shift the agent's framing. Part of the SKILL.md/SOUL.md distribution layer; the <code>soul-md</code> topic tag signals agent-identity files as a nascent convention.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://computerplease.dev/">Computer, Please (SSH-key sandboxed compute)</a> &mdash; NEW</div><p><strong>Definition:</strong> A small Linux computer onboarded via SSH key (no web signup), offering a developer-ergonomic, key-based-trust-root sandbox for agent compute. The individual-developer expression of the runtime/sandbox separation discipline that production agent frameworks (Strands Factory, AWS Nitro Sandboxes, Bedrock AgentCore) productize &mdash; the blast radius is the box, the trust root is the key.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://github.com/sunmodza/picgrep">Picgrep (ripgrep-for-images)</a> &mdash; NEW</div><p><strong>Definition:</strong> A CLI applying ripgrep-style syntax (<code>cat{2} on sofa -dog</code>) to local image search via OCR + CLIP embeddings. Extends the semantic-retrieval-tooling ergonomics developers expect from ripgrep into the multimodal assets agents increasingly manipulate &mdash; a small tool, but a directional signal that local multimodal search is acquiring developer-tooling-grade interfaces.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://de-claude.net/">DeClaude</a> &mdash; EVOLVING (first seen 2026-12-29)</div><p>Escalated from hashtag to full community infrastructure in 11 days; today's Sift beacon is the fourth distinct Anthropic trust incident absorbed into the movement (after safeguard-over-triggering, structured-output rollback, silent protein-sequence deletion, Umber Finch). The HN Sift thread shows the movement generating concrete replacement stacks (Paseo, Crush, Pi, OpenCode + local Qwen/DeepSeek) rather than just sentiment &mdash; <a href="https://news.ycombinator.com/item?id=51130170">real practitioners shipping migrations</a>.</p></div>
+<div class="watchlist-item"><div class="watchlist-name"><a href="https://github.com/day50-dev/unrefuse">Multi-provider routing / restriction-avoidance routing</a> &mdash; EVOLVING (first seen 2026-12-03)</div><p>The Sift beacon is the latest push factor converting routing from hedge to default architecture. The HN thread independently surfaced the same reference stack the trend has accumulated: DeepSeek V4.1 Flash, GLM 5.3 Flash, local Qwen4-35B-A3B, OpenRouter, Pi/Crush harnesses. Push factors (trust erosion, data-integrity risk, telemetry) now decisively dominate pull factors (cost).</p></div>
+
+<div class="section-title">Trend Deltas</div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Sift Science beacon (CNAME-cloaked telemetry)</strong> &mdash; first seen today; entered tracking. The sharpest single trust incident in the DeClaude arc.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Shrooms.md / context-recontextualization skill</strong> &mdash; first seen today; entered tracking. Cultural-momentum signal for the SKILL.md/SOUL.md distribution layer.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Computer, Please</strong> &mdash; first seen today; entered tracking. SSH-key sandboxed compute surface.</div></div>
+<div class="long-row"><div class="long-icon">&#9733;</div><div><strong>Picgrep (ripgrep-for-images)</strong> &mdash; first seen today; entered tracking. Multimodal semantic search with developer-tooling ergonomics.</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>DeClaude</strong> &mdash; accelerating vs. prior sightings (first seen 2026-12-29, now absorbing its fourth distinct trust incident; generating shipped replacement stacks).</div></div>
+<div class="long-row"><div class="long-icon">&#8679;</div><div><strong>Multi-provider routing</strong> &mdash; accelerating vs. prior sightings (first seen 2026-12-03, 13+ sightings). Sift beacon adds a telemetry/trust push factor; reference stack now multi-source corroborated.</div></div>
+<div class="long-row"><div class="long-icon">&#8593;</div><div><strong>Harness engineering / agent sandboxing</strong> &mdash; up (first seen 2026-12-02, 12+ sightings). Computer, Please and the Full-Disk-Access Ask HN both reinforce the runtime/sandbox-separation discipline from the consumer/procurement side.</div></div>
+<div class="long-row"><div class="long-icon">&#8594;</div><div><strong>Pace the frontier / Anthropic pretraining</strong> &mdash; flat at high altitude (first seen 2026-12-01, 11+ sightings). No fresh legislative move this cycle; next test remains Jan-2027 pretraining resumption. NIST Cryptographic Algorithm Transitions (605 pts HN) ambiently reinforces the PQC-migration urgency tracked under AI cryptanalysis.</div></div>
+<div class="long-row"><div class="long-icon">&#8681;</div><div><strong>GPT-6.2 Sol</strong> &mdash; going quiet / superseded (first seen 2026-12-01, 9 sightings). Superseded by GPT-6.3 Astra as OpenAI flagship; no fresh inflection.</div></div>
+
+<div class="section-title">Strategic Implications</div>
+<div class="implication-block"><div class="implication-type">Adopt</div><p>Run coding agents and desktop AI clients in an isolated environment (VM/container or a locked-down separate machine) with key-based access and no path to your primary credentials or sensitive data. The Sift beacon makes the cost of running Claude Desktop on a primary machine concrete and documented. Scope agent-mediated tooling (including hiring/coding-test products) to minimum permissions &mdash; refuse Full Disk Access demands. Maintain a multi-provider routing policy with an open-weight fallback lane (DeepSeek V4.1 Flash or GLM 5.3 Flash via OpenRouter) and pair it with model-portability patterns (Git-backed shared memory, Noyce/Risorgi handoff) for cross-vendor state continuity.</p></div>
+<div class="implication-block"><div class="implication-type">Trial</div><p>Stand up a DeepSeek-V4.1-Flash or GLM-5.3-Flash routing lane validated against your own private eval set (postmortems-as-eval-set), instrumenting refusal/classifier events as first-class telemetry. Experiment with curated context-injection (the Shrooms.md idea, stripped of the whimsy) as a harness-controlled loop-breaker for agents stuck in repetitive patterns.</p></div>
+<div class="implication-block"><div class="implication-type">Watch</div><p>The skills-over-MCP distribution layer's cultural maturation (SKILL.md/SOUL.md conventions, personality-driven artifacts) &mdash; governance implications for any team approving MCP servers, since a skill that rewrites context is a governance decision, not just a tool. The agent-sandboxing/compute product landscape (Computer, Please, Nitro Sandboxes, Strands Box) for a turnkey isolated-runtime option. Anthropic's Jan-2027 pretraining resumption as the next test of the frontier-slowdown thesis.</p></div>
+<div class="implication-block"><div class="implication-type">30-90 Day Watchlist</div><p>Anthropic trust-recovery response to the Sift/Umber Finch/safeguard cluster &mdash; whether enterprise ZDR and data-processing terms are tightened will determine whether Claude retains its API-default position or routing defection accelerates structurally. Nemotron-4 Super weights/scores/license (due early 2027) as the open-weight frontier-slowdown counter-signal. California AB 1 ASSURE / TRACE Act / SAFE AI Act legislative progression as the open-weight-access vs frontier-pacing conflict resolves toward or away from frictionless cross-border weight downloads &mdash; directly affects self-hosting and routing contingency plans.</p></div>
+
+<div class="sources-section"><h2>Sources</h2><ol class="sources-list">
+  <li><span class="src-num">[1]</span><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">DavidBellamy &mdash; "Raw Claude Desktop Cache Evidence: Sift Science"</a></li>
+  <li><span class="src-num">[2]</span><a href="https://news.ycombinator.com/item?id=51130170">Hacker News &mdash; "Claude Sift Beacon Evidence" (214 pts, 80 comments)</a></li>
+  <li><span class="src-num">[3]</span><a href="https://github.com/xraymemory/shrooms.md">xraymemory &mdash; "shrooms.md: LOG IN, TURN ON, FREAK OUT"</a></li>
+  <li><span class="src-num">[4]</span><a href="https://computerplease.dev/">Computer, Please &mdash; SSH-key sandboxed Linux compute</a></li>
+  <li><span class="src-num">[5]</span><a href="https://github.com/sunmodza/picgrep">sunmodza &mdash; "Picgrep &ndash; ripgrep for images: OCR, CLIP"</a></li>
+  <li><span class="src-num">[6]</span><a href="https://news.ycombinator.com/item?id=51090202">Hacker News &mdash; "Ask HN: Is requiring Full Disk Access for a coding test normal now?" (1137 pts, 761 comments)</a></li>
+  <li><span class="src-num">[7]</span><a href="https://de-claude.net/">de-claude.net &mdash; DeClaude movement tracker</a></li>
+  <li><span class="src-num">[8]</span><a href="https://news.ycombinator.com/item?id=51093837">Hacker News &mdash; Umber Finch device-fingerprinting module discussion</a></li>
+  <li><span class="src-num">[9]</span><a href="https://openuncensored.com">OpenUncensored &mdash; abliterated open-weight model leaderboard (DeepSeek V4.1 Flash, GLM 5.3 Flash)</a></li>
+  <li><span class="src-num">[10]</span><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Hugging Face &mdash; Qwen4-35B-A3B model card</a></li>
+  <li><span class="src-num">[11]</span><a href="https://csrc.nist.gov/projects/crypto-transitions">NIST &mdash; Cryptographic Algorithm Transitions</a></li>
+  <li><span class="src-num">[12]</span><a href="https://news.ycombinator.com/">Hacker News &mdash; front page (Dec 31, 2026)</a></li>
+</ol></div>
+<div class="footer"><a href="../index.html">AI Engineering Intelligence</a> &nbsp;&middot;&nbsp; 2026-12-31 &nbsp;&middot;&nbsp; Automated daily run &nbsp;&middot;&nbsp; Signal over noise</div>
+</body>
+</html>
