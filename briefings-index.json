@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "AI Engineering Intelligence — January 1, 2027",
+    "summary": "NVIDIA Nemotron 4 nears its first Q1 2027 release with concrete checkpoints now visible in draft PRs (Super 422B-A24B, Lightning 95B-A7B), while Claude Opus 5.6 overtakes GPT-6.3 Astra on the level-playing-field ARC-AGI-3 harness at half the price, and OpenRouter data confirms open-weight models now handle 78% of tokens but prompt caching — not cheaper models — drove most of 2026's 84% price collapse.",
+    "url": "briefings/briefing-2027-01-01.html"
+  },
+  {
     "date": "2026-12-31",
     "title": "AI Engineering Intelligence — December 31, 2026",
     "summary": "Claude Desktop's Sift Science beacon (CNAME-cloaked, exfiltrating plaintext chat titles and device fingerprints) is the sharpest trust incident in the DeClaude arc, accelerating multi-provider routing to default architecture with a concrete open-weight reference stack.",
