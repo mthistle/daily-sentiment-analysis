@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "AI Engineering Intelligence — January 2, 2027",
+    "summary": "Anthropic's long-delayed next-model pretraining resumes in January 2027 — the first live test of the pace-the-frontier RSI speed limit — while the Opus 5.6 trust crisis (Sift beacon, silent data modification, structured-output rollback) cements multi-provider routing as the default architecture and accelerates open-weight adoption.",
+    "url": "briefings/briefing-2027-01-02.html"
+  },
+  {
     "date": "2027-01-01",
     "title": "AI Engineering Intelligence — January 1, 2027",
     "summary": "NVIDIA Nemotron 4 nears its first Q1 2027 release with concrete checkpoints now visible in draft PRs (Super 422B-A24B, Lightning 95B-A7B), while Claude Opus 5.6 overtakes GPT-6.3 Astra on the level-playing-field ARC-AGI-3 harness at half the price, and OpenRouter data confirms open-weight models now handle 78% of tokens but prompt caching — not cheaper models — drove most of 2026's 84% price collapse.",
